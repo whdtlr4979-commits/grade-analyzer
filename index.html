@@ -354,6 +354,11 @@
   .fill-row button.clear:disabled { opacity: .4; cursor: default; }
   .elective-note { margin: 8px 0 2px; padding: 8px 10px; border-radius: 10px; background: #fff; font-size: 12.5px; line-height: 1.6; }
   .elective-note .btn.small { padding: 2px 8px; margin-left: 2px; }
+  .el-preview { display: flex; flex-direction: column; gap: 6px; }
+  .el-preview > div { background: #fff; border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .modal .drop.el-drop { padding: 18px 16px; }
+  .modal .drop.el-drop b { font-size: 14px; }
+  .modal .drop.el-drop span { font-size: 12px; color: var(--label3); }
   .auto-tag { font-size: 10px; font-weight: 700; color: var(--green-text); background: var(--green-tint); border-radius: 5px; padding: 1px 5px; }
   /* 여러 명 PDF · 성적 파일 */
   .modal input.wide { width: 100%; border: 1px solid var(--sep); background: #fff; border-radius: 10px; padding: 8px 12px; font: inherit; }
@@ -414,7 +419,7 @@
   }
 </style>
 
-<script>window.APP = { version: '2026.12.14-pc11' };</script>
+<script>window.APP = { version: '2026.12.14-pc12' };</script>
 </head>
 <body>
 <div class="wrap">
@@ -423,6 +428,7 @@
     <span class="sub">내신 교과학습발달상황 엑셀 · 모의고사 반별 성적일람표 PDF로 등록 · 이 컴퓨터에만 저장 <span id="ver" class="ver"></span></span>
     <span class="spacer"></span>
     <button class="btn no-print hidden" id="btnCur">교육과정</button>
+    <button class="btn no-print hidden" id="btnElective" title="교육과정에 맞춘 선택교과 양식을 내려받고, 채운 양식을 올려요">선택교과 등록</button>
     <button class="btn no-print hidden" id="btnAdd">성적 추가</button>
     <button class="btn no-print hidden" id="btnPrint">인쇄 · PDF 저장</button>
     <button class="btn no-print hidden" id="btnBackup" title="성적을 PC에 파일로 저장하거나 불러오기">백업</button>
@@ -438,7 +444,7 @@
   <div id="uploadWrap" class="no-print hidden">
   <section class="card" id="uploadCard" role="dialog" aria-labelledby="uploadTitle">
     <div class="card-head">
-      <div><h2 id="uploadTitle">성적 파일 올리기</h2><p>내신 엑셀과 모의고사 PDF를 여러 개 한꺼번에 올려도 돼요. 같은 반(모의고사는 같은 회차·같은 반)을 다시 올리면 새 파일로 바뀌어요. 다른 선생님께 받은 성적 파일(.json)과 선택과목 엑셀도 여기에 올려요.</p></div>
+      <div><h2 id="uploadTitle">성적 파일 올리기</h2><p>내신 엑셀과 모의고사 PDF를 여러 개 한꺼번에 올려도 돼요. 같은 반(모의고사는 같은 회차·같은 반)을 다시 올리면 새 파일로 바뀌어요. 다른 선생님께 받은 성적 파일(.json)도 여기에 올려요.</p></div>
       <button class="x-btn hidden" id="uploadClose" title="닫기" aria-label="닫기">✕</button>
     </div>
     <div class="drop" id="drop">
@@ -449,7 +455,6 @@
       <div class="row"><span class="tag ns">내신</span><span class="path"><span class="crumb">나이스</span><i>›</i><span class="crumb">학교생활기록부</span><i>›</i><span class="crumb">학생부 항목별 조회</span><i>›</i><span class="crumb">교과학습발달상황</span><i>›</i><span class="crumb">XLS 저장</span></span></div>
       <div class="row"><span class="tag mk">모의고사</span><span class="path">반별 성적일람표 PDF <span class="muted">(전국연합학력평가 성적일람표(학급별) · 3·6·9월 양식과 10월 양식 모두 · 한 반이 한 쪽)</span></span></div>
       <div class="row"><span class="tag pk">성적 파일</span><span class="path">다른 선생님이 [등록된 성적 › 성적 파일 만들기]로 만든 .json <span class="muted">(지금 있는 성적은 그대로 두고, 파일에 들어 있는 반만 바뀌어요)</span></span></div>
-      <div class="row"><span class="tag el">선택과목</span><span class="path">학생별 신청 과목 엑셀 <span class="muted">(첫 줄에 학년 · 반 · 번호 · 학기 · 과목 칸 · 예상 등급 계산에서 신청한 과목을 자동으로 골라요 · 없어도 돼요)</span></span></div>
     </div>
     <div class="notice-warn" role="note">⚠️ 성적은 <b>지금 쓰는 이 브라우저에만</b> 저장돼요. <b>브라우저가 바뀌거나</b>(크롬 ↔ 엣지), <b>브라우저 프로필(사용자)이 바뀌거나</b>, 시크릿 창이나 다른 PC에서 열면 성적이 보이지 않아요. 그때는 파일을 <b>다시 등록</b>하거나 [백업] 파일로 옮겨 주세요.</div>
     <input type="file" id="file" accept=".pdf,.xlsx,.xls,.json,application/pdf" multiple hidden>
@@ -569,7 +574,7 @@
         <span class="foot-btns"><button class="btn small" id="btnPack" title="고른 학년 성적을 파일 하나로 저장해 다른 선생님께 건네기">성적 파일 만들기</button><button class="btn small danger" id="btnReset">성적 데이터 삭제</button></span>
       </div>
       <div class="confirm hidden" id="resetConfirm">
-        이 브라우저에 저장된 내신·모의고사 성적과 선택과목이 모두 지워져요. 백업 파일이 없으면 되돌릴 수 없어요. (학교 교육과정은 남아요)
+        이 브라우저에 저장된 내신·모의고사 성적과 선택교과가 모두 지워져요. 백업 파일이 없으면 되돌릴 수 없어요. (학교 교육과정은 남아요)
         <div style="display:flex; gap:8px; margin-top:10px">
           <button class="btn small" id="resetNo">취소</button>
           <button class="btn small" style="background:var(--red);color:#fff" id="resetYes">삭제</button>
@@ -646,6 +651,21 @@
     <div class="log" id="packLog"></div>
     <button class="btn primary" id="packSave" style="width:100%;padding:11px;margin-top:8px">성적 파일 저장</button>
     <p class="muted" style="margin:8px 0 0">[백업]은 이 브라우저의 성적 전체를 통째로 옮길 때, 성적 파일은 일부 학년을 다른 선생님께 건넬 때 써요.</p>
+  </section>
+</div>
+<!-- 선택교과 등록 -->
+<div class="modal-wrap closed no-print" id="electiveModal">
+  <section class="card modal" role="dialog" aria-modal="true" aria-labelledby="elTitle" style="width:min(680px,100%)">
+    <div class="card-head">
+      <div><h2 id="elTitle">선택교과 등록</h2><p>학생마다 신청한 선택교과를 등록해 두면, 예상 등급 계산에서 그 과목을 자동으로 골라 줘요. 교육과정에 맞춘 양식을 내려받아 채운 뒤 올려 주세요.</p></div>
+      <button class="x-btn" data-close="electiveModal" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div class="d-card"><b>① 양식 내려받기</b><div id="elForm"></div></div>
+    <div class="d-card"><b>② 채운 양식 올리기</b>
+      <div class="drop el-drop" id="elDrop" data-el-act="pick"><b>채운 양식(.xlsx)을 끌어다 놓거나 눌러서 고르세요</b><span>다시 올리면 파일에 있는 학생만 새 내용으로 바뀌어요</span></div>
+    </div>
+    <div class="log" id="elLog"></div>
+    <div class="d-card" id="elNow" style="margin-top:12px;font-size:13px"></div>
   </section>
 </div>
 <input type="file" id="electiveFile" accept=".xlsx,.xls" hidden>
@@ -1379,14 +1399,14 @@ const NaesinParser = (() => {
         if (r.students.length) { found = r; break; }
         if (!found && r.classes.length) found = r;
       }
-      // 내신이 아니면: 선택과목 엑셀(학년·반·번호·학기·과목 칸)인지 봄
+      // 내신이 아니면: 선택교과 양식(학년·반·번호·1학기 선택1 …)인지 봄
       if (!found || !found.students.length) {
         const el = parseElectiveBook(X, wb, f.name);
-        if (el) {
+        if (el && el.count) {
           const n = el.count;
           await saveElective(el);
           line.className = 'ok';
-          line.textContent = `${f.name}: 선택과목 ${electiveSummary(el)} (신청 ${n}건)을 불러왔어요. 예상 등급 계산에서 신청한 과목을 자동으로 골라요.`;
+          line.textContent = `${f.name}: 선택교과 ${electiveSummary(el)} (신청 ${n}건)을 등록했어요. 예상 등급 계산에서 신청한 과목을 자동으로 골라요.`;
           return 'elective';
         }
       }
@@ -1625,6 +1645,7 @@ const NaesinParser = (() => {
     $('main').classList.toggle('hidden', !has);
     $('btnAdd').classList.toggle('hidden', !has);
     $('btnCur').classList.toggle('hidden', !has);
+    $('btnElective').classList.toggle('hidden', !has);
     $('btnPrint').classList.toggle('hidden', !has);
     $('btnBatch').classList.toggle('hidden', !has);
     $('btnBackup').classList.toggle('hidden', !has);
@@ -2209,9 +2230,7 @@ const NaesinParser = (() => {
         }).join('')}</tr>`;
       }).join('')
     }</tbody>`;
-    $('regElective').innerHTML = elective
-      ? `<span>📋 선택과목: ${esc(electiveSummary(elective))} <span class="muted">(${esc(elWhen())})</span></span><button class="btn small" data-el="open">선택과목 엑셀 다시 올리기</button><button class="btn small" data-el="clear">선택과목 지우기</button>`
-      : '<span class="muted">선택과목 엑셀(학년·반·번호·학기·과목)을 올리면 예상 등급 계산에서 학생이 신청한 과목을 자동으로 골라요.</span><button class="btn small" data-el="open">선택과목 엑셀 올리기</button>';
+    $('regElective').innerHTML = `${elective ? `<span>📋 선택교과: ${esc(electiveSummary(elective))} <span class="muted">(${esc(elWhen())})</span></span>` : '<span class="muted">선택교과를 등록하면 예상 등급 계산에서 학생이 신청한 과목을 자동으로 골라요.</span>'}<button class="btn small" data-el="open">선택교과 등록</button>`;
   }
 
   // ───────── 학교 교육과정 (예상 등급 계산용) ─────────
@@ -2861,10 +2880,10 @@ const NaesinParser = (() => {
   function electiveNote(stu) {
     const m = design.match || { ids: [], found: [], missing: [], has: false };
     let html;
-    if (!elective) html = '학생 선택과목 엑셀을 올리면 신청한 과목을 여기서 자동으로 골라 줘요. <button class="btn small" data-act="elOpen">선택과목 엑셀 올리기</button>';
-    else if (!m.has) html = `선택과목 파일에 ${stu.grade}학년 ${stu.cls}반 ${stu.no}번이 없어요.<span class="muted"> · ${esc(elWhen())}</span>`;
-    else html = `📋 선택과목 파일에서 신청한 과목 <b>${m.found.length}개</b>를 자동으로 골랐어요.<span class="muted"> · ${esc(elWhen())}</span>`;
-    if (m.missing.length) html += `<div class="warn-text" style="margin-top:6px">교육과정에서 찾지 못한 과목: ${esc(m.missing.join(', '))} — 교육과정에 과목을 넣거나, 선택과목 엑셀의 "과목별칭" 시트에 교육과정과 같은 이름을 적어 주세요.</div>`;
+    if (!elective) html = '위쪽 [선택교과 등록]에서 학생별 신청 과목을 등록하면, 신청한 과목을 여기서 자동으로 골라 줘요.';
+    else if (!m.has) html = `등록된 선택교과에 ${stu.grade}학년 ${stu.cls}반 ${stu.no}번이 없어요.<span class="muted"> · ${esc(elWhen())}</span>`;
+    else html = `📋 등록된 선택교과에서 신청한 과목 <b>${m.found.length}개</b>를 자동으로 골랐어요.<span class="muted"> · ${esc(elWhen())}</span>`;
+    if (m.missing.length) html += `<div class="warn-text" style="margin-top:6px">교육과정에서 찾지 못한 과목: ${esc(m.missing.join(', '))} — 교육과정에 과목을 넣거나, 선택교과 양식에 교육과정과 같은 이름으로 고쳐 다시 올려 주세요.</div>`;
     return `<div class="elective-note">${html}</div>`;
   }
   function openDesign() {
@@ -2934,7 +2953,7 @@ const NaesinParser = (() => {
         const full = g.pick && picked >= g.pick;
         return `<div class="d-group"><p>${esc(g.name || (g.pick ? `선택 ${g.pick}개` : '지정 과목'))}${g.pick ? ` <span style="color:${full ? 'var(--blue)' : 'var(--label4)'}">(${g.courses.length}과목 중 ${picked}/${g.pick} 선택)</span>` : ''}</p><div class="chips">${g.courses.map((co, ci) => {
           const id = plannedId(ti, gi, ci); const on = design.planned.has(id); const dis = !on && full;
-          return `<div class="chip${on ? ' on' : ''}${dis ? ' dis' : ''}"><label><input type="checkbox" data-plan="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}><i style="width:6px;height:6px;border-radius:50%;background:${color(co.subject)};flex:none"></i>${esc(co.name || '(이름 없음)')} <span class="muted">${esc(co.credit)}학점${co.counted ? '' : ' · 미반영'}</span>${design.match && design.match.ids.includes(id) ? '<span class="auto-tag" title="선택과목 파일에서 신청한 과목">신청</span>' : ''}</label>${on && co.counted ? `<input class="g" type="number" min="1" max="${scale}" step="1" placeholder="등급" data-grade="${id}" value="${esc(design.planned.get(id))}" aria-label="${esc(co.name)} 예상 등급">` : ''}</div>`;
+          return `<div class="chip${on ? ' on' : ''}${dis ? ' dis' : ''}"><label><input type="checkbox" data-plan="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}><i style="width:6px;height:6px;border-radius:50%;background:${color(co.subject)};flex:none"></i>${esc(co.name || '(이름 없음)')} <span class="muted">${esc(co.credit)}학점${co.counted ? '' : ' · 미반영'}</span>${design.match && design.match.ids.includes(id) ? '<span class="auto-tag" title="선택교과에서 신청한 과목">신청</span>' : ''}</label>${on && co.counted ? `<input class="g" type="number" min="1" max="${scale}" step="1" placeholder="등급" data-grade="${id}" value="${esc(design.planned.get(id))}" aria-label="${esc(co.name)} 예상 등급">` : ''}</div>`;
         }).join('')}</div></div>`;
       }).join('')}</div>`).join('');
     }
@@ -2972,7 +2991,6 @@ const NaesinParser = (() => {
       renderDesign();
       return;
     }
-    if (e.target.closest('[data-act="elOpen"]')) { $('electiveFile').click(); return; }
     if (e.target.closest('[data-act="toCur"]')) { closeModal('designModal'); openCurriculum(design.planKey || entryOfGrade(db.students[design.key].grade)); }
   }
 
@@ -3153,7 +3171,7 @@ const NaesinParser = (() => {
   drop.addEventListener('drop', (e) => { e.stopPropagation(); handleFiles(e.dataTransfer.files); });
   // 화면 아무 데나 떨어뜨려도 받음 (브라우저가 PDF를 열어 버리지 않도록)
   window.addEventListener('dragover', (e) => e.preventDefault());
-  window.addEventListener('drop', (e) => { e.preventDefault(); if (!drop.contains(e.target) && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
+  window.addEventListener('drop', (e) => { e.preventDefault(); if (!drop.contains(e.target) && !e.target.closest('.modal-wrap') && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
 
   $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { ui.tab = b.dataset.tab; render(); } });
   $('selClass').addEventListener('change', (e) => { ui.cls = e.target.value; ui.stu = null; render(); });
@@ -3413,20 +3431,22 @@ const NaesinParser = (() => {
     return asciiName;
   }
 
-  // ───────── 선택과목 (학생별 신청 과목 → 예상 등급 계산에서 자동으로 고름) ─────────
-  //   공유 캘린더는 구글 시트("선택과목DB" 탭)에 연결해 받아 오지만, 이 사이트는 인터넷 연결을 막아 두었으므로
-  //   같은 시트를 엑셀(.xlsx)로 내려받아 올림 (또는 선택과목이 들어 있는 성적 파일을 올림)
-  //   칸: 학년 · 반 · 번호 · 학기 · (순서) · 과목  + "과목별칭" 시트(있으면): A열 원본표기 → B열 표준과목명
-  //   { fetchedAt, title, source: 'file'|'pack', rows: { "학년-반-번호": [[학기, 순서, 과목]] }, aliases: { normName(원본): 표준 } }
+  // ───────── 선택교과 (학생별 신청 과목 → 예상 등급 계산에서 자동으로 고름) ─────────
+  //   [선택교과 등록]에서 교육과정에 맞춘 양식(한 학생 한 줄)을 내려받아 채워 올림
+  //     양식 칸: 학년 · 반 · 번호 · 이름 · 1학기 선택1 · 1학기 선택2 … · 2학기 선택1 …
+  //     (학기마다 칸 수 = 그 학년·학기 선택 묶음에서 고르는 과목 수의 합, 시트 이름 "2학년 선택교과"로 어느 학년 과목인지 앎)
+  //   공유 캘린더의 "선택과목DB" 모양(한 줄에 한 과목: 학년 · 반 · 번호 · 학기 · 순서 · 과목 + "과목별칭" 시트)도 읽음
+  //   { fetchedAt, title, source: 'file'|'pack', rows: { "학년-반-번호": [[학기, 순서, 과목, (선택 학년)]] }, aliases: { normName(원본): 표준 } }
   //   이름·학번은 읽지 않음. 이 브라우저(IndexedDB)에만 저장, "성적 데이터 삭제" 때 함께 지움
   let elective = null;
-  // 모양이 이상한 값은 버림 (저장된 값·성적 파일·백업을 읽을 때) — 공유 캘린더 성적 파일과 같은 모양
+  // 모양이 이상한 값은 버림 (저장된 값·성적 파일·백업을 읽을 때) — 공유 캘린더 성적 파일과 같은 모양 (+ 4번째 값: 선택 학년)
   function cleanElective(raw) {
     if (!raw || typeof raw !== 'object' || !raw.rows || typeof raw.rows !== 'object') return null;
     const rows = {};
     for (const [k, list] of Object.entries(raw.rows)) {
       if (!/^\d+-\d+-\d+$/.test(k) || !Array.isArray(list)) continue;
-      const clean = list.filter((x) => Array.isArray(x) && Number(x[0]) > 0 && x[2]).map((x) => [Number(x[0]), Number(x[1]) || 0, String(x[2]).slice(0, 60)]);
+      const clean = list.filter((x) => Array.isArray(x) && Number(x[0]) > 0 && x[2])
+        .map((x) => [Number(x[0]), Number(x[1]) || 0, String(x[2]).slice(0, 60), ...(Number(x[3]) >= 1 && Number(x[3]) <= 3 ? [Number(x[3])] : [])]);
       if (clean.length) rows[k] = clean;
     }
     const aliases = {};
@@ -3436,7 +3456,7 @@ const NaesinParser = (() => {
   // 과목 이름 비교용: 띄어쓰기·가운뎃점 무시, 로마 숫자(Ⅰ Ⅱ)와 영문(I II) 같게
   const normName = (name) => String(name || '').replace(/Ⅰ/g, 'I').replace(/Ⅱ/g, 'II').replace(/Ⅲ/g, 'III').replace(/[\s·・‧ㆍ.\-_/()]/g, '').toUpperCase();
   // 학생이 신청한 과목을 교육과정의 예정 학기 과목과 맞춰 봄 → { ids: ["ti|gi|ci"], found, missing, has }
-  //   선택과목의 "학년"은 신청할 때 학년 → 그 다음 학년의 학기에서 먼저 찾고, 없으면 같은 학년의 학기에서 찾음
+  //   선택 학년이 적혀 있으면(양식) 그 학년·학기에서, 없으면(한 줄에 한 과목 모양) 다음 학년 → 같은 학년 → 나머지 순서로 찾음
   function matchElectives(plan, fut, stu, data) {
     const out = { ids: [], found: [], missing: [], has: false };
     if (!plan || !data || !data.rows) return out;
@@ -3444,10 +3464,11 @@ const NaesinParser = (() => {
     if (!list || !list.length) return out;
     out.has = true;
     const alias = data.aliases || {};
-    for (const [term, , course] of list) {
+    for (const [term, , course, year] of list) {
       const target = normName(alias[normName(course)] || course);
       const cands = fut.filter(({ t }) => t.term === term);
-      const ordered = [...cands.filter(({ t }) => t.year === stu.grade + 1), ...cands.filter(({ t }) => t.year === stu.grade), ...cands.filter(({ t }) => t.year !== stu.grade + 1 && t.year !== stu.grade)];
+      const ordered = year ? cands.filter(({ t }) => t.year === year)
+        : [...cands.filter(({ t }) => t.year === stu.grade + 1), ...cands.filter(({ t }) => t.year === stu.grade), ...cands.filter(({ t }) => t.year !== stu.grade + 1 && t.year !== stu.grade)];
       let hit = null;
       for (const { t, ti } of ordered) {
         t.groups.forEach((g, gi) => g.courses.forEach((co, ci) => { if (!hit && normName(co.name) === target) hit = `${ti}|${gi}|${ci}`; }));
@@ -3466,14 +3487,14 @@ const NaesinParser = (() => {
     return `${names.length > 6 ? `${names.slice(0, 6).join(', ')} 외 ${names.length - 6}개 반` : names.join(', ')} · 학생 ${keys.length}명`;
   }
   const fmtTime = (ms) => { const d = new Date(ms); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-  const elWhen = () => (elective ? `${elective.source === 'pack' ? '성적 파일에서 받음' : elective.title || '선택과목 엑셀'} · ${fmtTime(elective.fetchedAt)} 기준` : '');
+  const elWhen = () => (elective ? `${elective.source === 'pack' ? '성적 파일에서 받음' : elective.title || '선택교과 양식'} · ${fmtTime(elective.fetchedAt)} 기준` : '');
   // 성적 파일에 넣을 몫: 고른 학년 학생만
   function electiveForGrades(data, grades) {
     if (!data || !data.rows) return null;
     const rows = Object.fromEntries(Object.entries(data.rows).filter(([k]) => grades.includes(Number(k.split('-')[0]))));
     return Object.keys(rows).length ? { fetchedAt: data.fetchedAt, title: data.title, rows, aliases: data.aliases || {} } : null;
   }
-  // 새로 받은 선택과목을 합침 — 새 파일에 있는 학생은 새 내용으로 바꾸고, 없는 학생은 그대로
+  // 새로 받은 선택교과를 합침 — 새 파일에 있는 학생은 새 내용으로 바꾸고, 없는 학생은 그대로
   async function saveElective(incoming) {
     const got = cleanElective(incoming);
     if (!got) return;
@@ -3484,31 +3505,62 @@ const NaesinParser = (() => {
     };
     await LocalStore.set('elective', elective);
   }
-  // 엑셀 → 선택과목 (못 찾으면 null). "선택과목DB" 시트를 먼저 보고, 없으면 칸이 맞는 첫 시트
+
+  // 교육과정의 선택 묶음 → 양식 칸: 그 학년·학기의 선택 묶음(고르는 과목 수가 있는 묶음)
+  const electiveGroups = (plan, year, term) => {
+    const t = plan && plan.terms.find((x) => x.year === year && x.term === term);
+    return t ? t.groups.filter((g) => g.pick > 0 && g.courses.length).map((g, i) => ({ name: g.name || `선택 묶음 ${i + 1}`, pick: Math.min(g.pick, g.courses.length), courses: g.courses.map((co) => co.name) })) : [];
+  };
+  const electiveSlots = (plan, year, term) => electiveGroups(plan, year, term).reduce((a, g) => a + g.pick, 0);
+  const electiveYears = (plan) => [1, 2, 3].filter((y) => electiveSlots(plan, y, 1) + electiveSlots(plan, y, 2) > 0);
+
+  // 엑셀 → 선택교과 (못 찾으면 null)
+  //   ① 양식 모양: 학년 · 반 · 번호 · "1학기 선택1" … (선택 학년은 시트 이름 "2학년 선택교과"나 칸 이름 "2학년 1학기 선택1"에서)
+  //   ② 한 줄에 한 과목 모양: 학년 · 반 · 번호 · 학기 · (순서) · 과목 — "선택과목DB" 시트를 먼저 봄
   function parseElectiveBook(X, wb, fileName) {
     const norm = (h) => String(h ?? '').replace(/\s+/g, '');
     const int = (v) => { const n = parseInt(String(v ?? '').replace(/[^0-9]/g, ''), 10); return n > 0 ? n : 0; };
+    const blank = (v) => !v || /^[-–—x×]$/i.test(v);
     const names = [...wb.SheetNames].sort((a, b) => (norm(b) === '선택과목DB') - (norm(a) === '선택과목DB'));
-    let rows = null; let count = 0;
+    let rows = null; let count = 0; let year = 0; let wide = false;
     for (const name of names) {
-      if (norm(name) === '과목별칭') continue;
+      if (norm(name) === '과목별칭' || /과목목록|안내/.test(norm(name))) continue;
       const data = X.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: null, raw: false });
       for (let h = 0; h < Math.min(10, data.length) && !rows; h += 1) {
         const head = (data[h] || []).map(norm);
         const col = (re) => head.findIndex((x) => re.test(x));
         const c = { grade: col(/^학년$/), cls: col(/^반$/), no: col(/^번호$/), term: col(/^학기$/), order: col(/^순서$/), course: col(/^과목/) };
-        if ([c.grade, c.cls, c.no, c.term, c.course].some((i) => i < 0)) continue;
+        if ([c.grade, c.cls, c.no].some((i) => i < 0)) continue;
         const out = {}; let n = 0;
-        for (const v of data.slice(h + 1)) {
-          if (!v) continue;
-          const course = String(v[c.course] ?? '').trim();
-          const grade = int(v[c.grade]); const cls = int(v[c.cls]); const no = int(v[c.no]); const term = int(v[c.term]);
-          if (!course || !grade || !cls || !no || !term) continue;
-          const k = `${grade}-${cls}-${no}`;
-          (out[k] || (out[k] = [])).push([term, c.order >= 0 ? int(v[c.order]) : 0, course.slice(0, 60)]);
-          n += 1;
+        const add = (k, item) => { (out[k] || (out[k] = [])).push(item); n += 1; };
+        // ① 양식 모양
+        const slots = head.map((x, i) => { const m = /^(?:(\d)학년)?(\d)학기선택(\d+)$/.exec(x); return m ? { i, year: Number(m[1]) || 0, term: Number(m[2]), slot: Number(m[3]) } : null; }).filter(Boolean);
+        if (slots.length) {
+          const sheetYear = Number((/([1-3])\s*학년/.exec(name) || [])[1]) || 0;
+          year = slots[0].year || sheetYear;
+          for (const v of data.slice(h + 1)) {
+            if (!v) continue;
+            const grade = int(v[c.grade]); const cls = int(v[c.cls]); const no = int(v[c.no]);
+            if (!grade || !cls || !no) continue;
+            for (const sl of slots) {
+              const course = String(v[sl.i] ?? '').trim();
+              if (blank(course)) continue;
+              const y = sl.year || sheetYear;
+              add(`${grade}-${cls}-${no}`, [sl.term, sl.slot, course.slice(0, 60), ...(y ? [y] : [])]);
+            }
+          }
+          wide = true;
+        } else if (c.term >= 0 && c.course >= 0) { // ② 한 줄에 한 과목
+          for (const v of data.slice(h + 1)) {
+            if (!v) continue;
+            const course = String(v[c.course] ?? '').trim();
+            const grade = int(v[c.grade]); const cls = int(v[c.cls]); const no = int(v[c.no]); const term = int(v[c.term]);
+            if (blank(course) || !grade || !cls || !no || !term) continue;
+            add(`${grade}-${cls}-${no}`, [term, c.order >= 0 ? int(v[c.order]) : 0, course.slice(0, 60)]);
+          }
         }
         if (n) { rows = out; count = n; }
+        else if (slots.length) { rows = {}; count = 0; } // 양식은 맞지만 아직 비어 있음
       }
       if (rows) break;
     }
@@ -3521,34 +3573,197 @@ const NaesinParser = (() => {
         if (a && b) aliases[normName(a)] = b;
       }
     }
-    return { fetchedAt: Date.now(), title: String(fileName || '').replace(/\.[^.]+$/, ''), source: 'file', rows, aliases, count };
+    return { fetchedAt: Date.now(), title: String(fileName || '').replace(/\.[^.]+$/, ''), source: 'file', rows, aliases, count, year, wide };
   }
-  // [선택과목 엑셀 올리기] 버튼 (등록된 성적 · 예상 등급 계산)
+  // 올린 선택교과를 교육과정과 맞춰 봄 → 교육과정 선택 묶음에 없는 과목 이름 { 과목: 학생 수 }
+  function electiveUnknown(got) {
+    const unknown = new Map(); let noPlan = 0;
+    for (const [k, list] of Object.entries(got.rows)) {
+      const grade = Number(k.split('-')[0]);
+      const plan = planOf(String(entryOfGrade(grade)));
+      if (!plan) { noPlan += 1; continue; }
+      for (const [term, , course, year] of list) {
+        const target = normName((got.aliases || {})[normName(course)] || course);
+        const ok = plan.terms.some((t) => t.term === term && (!year || t.year === year) && t.groups.some((g) => g.courses.some((co) => normName(co.name) === target)));
+        if (!ok) unknown.set(course, (unknown.get(course) || 0) + 1);
+      }
+    }
+    return { unknown, noPlan };
+  }
+
+  // ── [선택교과 등록] 창
+  let elSel = null; // { entry, year, needCur }
+  const elLog = (kind, html) => { $('elLog').innerHTML = `<div class="${kind}">${html}</div>`; };
+  function openElective() {
+    const keys = planKeys();
+    const stu = db.students[ui.stu];
+    const mine = stu ? String(entryOfGrade(stu.grade)) : null;
+    const entry = mine && planOf(mine) ? mine : keys[keys.length - 1] || null;
+    elSel = { entry, year: null, needCur: false };
+    $('elLog').innerHTML = '';
+    renderElective();
+    openModal('electiveModal');
+  }
+  function renderElective() {
+    const keys = planKeys();
+    let html;
+    if (!keys.length) {
+      html = '<p class="muted" style="margin:0 0 10px">양식은 학교 교육과정에 맞춰 만들어져요. 학기마다 선택 묶음에서 고르는 과목 수만큼 "1학기 선택1, 1학기 선택2 …" 칸이 생기고, 한 학생이 한 줄이에요.</p>';
+      if (elSel.needCur) {
+        html += `<div class="notice-warn" style="margin:0 0 10px">아직 등록된 교육과정이 없어요. 양식은 교육과정의 선택 묶음(학기마다 몇 과목을 고르는지)으로 만들어지니, <b>교육과정을 먼저 편성</b>해 주세요.
+          <div style="margin-top:8px"><button class="btn small primary" data-el-act="toCur">교육과정 편성하기</button></div></div>`;
+      }
+      html += '<button class="btn small primary" data-el-act="download">양식 내려받기 (.xlsx)</button>';
+      $('elForm').innerHTML = html;
+      renderElectiveNow();
+      return;
+    }
+    if (!planOf(elSel.entry)) elSel.entry = keys[keys.length - 1];
+    const plan = planOf(elSel.entry);
+    const years = electiveYears(plan);
+    const now = gradeOfEntry(elSel.entry);
+    if (!years.includes(elSel.year)) elSel.year = years.find((y) => y === now + 1) || years.find((y) => y >= now) || years[0] || null;
+    const nowText = (k) => { const g = gradeOfEntry(k); return g >= 1 && g <= 3 ? ` (지금 ${g}학년)` : ''; };
+    html = `<div class="bk-row" style="margin-bottom:10px">
+      <label>교육과정 <select data-el-entry aria-label="교육과정">${keys.map((k) => `<option value="${esc(k)}"${k === String(elSel.entry) ? ' selected' : ''}>${esc(k)}학년도 입학생${nowText(k)}</option>`).join('')}</select></label>
+      ${years.length ? `<label>선택하는 학년 <select data-el-year aria-label="선택하는 학년">${years.map((y) => `<option value="${y}"${y === elSel.year ? ' selected' : ''}>${y}학년 과목</option>`).join('')}</select></label>` : ''}
+    </div>`;
+    if (!years.length) {
+      html += `<div class="notice-warn" style="margin:0 0 10px">이 교육과정에는 선택 묶음이 없어요. 교육과정에서 학기마다 "선택 묶음"(N과목 중 몇 과목 선택)을 만들어 주세요.
+        <div style="margin-top:8px"><button class="btn small primary" data-el-act="toCur">교육과정 열기</button></div></div>`;
+    } else {
+      const terms = [1, 2].map((tm) => ({ tm, groups: electiveGroups(plan, elSel.year, tm) })).filter((x) => x.groups.length);
+      const list = students().filter((s) => s.grade === now);
+      html += `<div class="el-preview">${terms.map(({ tm, groups }) => `<div><b>${elSel.year}학년 ${tm}학기 · 선택 ${groups.reduce((a, g) => a + g.pick, 0)}칸</b><span class="muted">${groups.map((g) => `${esc(g.name)}에서 ${g.pick}과목 (${g.courses.length}과목 중)`).join(' · ')}</span></div>`).join('')}</div>
+        <p class="muted" style="margin:8px 0 10px">칸: 학년 · 반 · 번호 · 이름 · ${terms.map(({ tm, groups }) => { const n = groups.reduce((a, g) => a + g.pick, 0); return n > 1 ? `${tm}학기 선택1 ~ ${tm}학기 선택${n}` : `${tm}학기 선택1`; }).join(' · ')} — 한 학생이 한 줄이에요.
+        ${list.length ? `등록된 ${now}학년 학생 ${list.length}명의 반·번호·이름을 미리 채워 드려요.` : `아직 ${now >= 1 && now <= 3 ? `${now}학년 ` : ''}성적이 없어서 학생 줄은 비어 있어요. 학년·반·번호를 직접 적어 주세요.`}
+        "과목 목록" 시트에서 칸마다 고를 수 있는 과목을 볼 수 있어요.</p>
+        <button class="btn small primary" data-el-act="download">양식 내려받기 (.xlsx)</button>`;
+    }
+    $('elForm').innerHTML = html;
+    renderElectiveNow();
+  }
+  function renderElectiveNow() {
+    $('elNow').innerHTML = elective
+      ? `📋 지금 등록된 선택교과: <strong>${esc(electiveSummary(elective))}</strong> <span class="muted">(${esc(elWhen())})</span> <button class="btn small" data-el-act="clear">선택교과 지우기</button>`
+      : '<span class="muted">아직 등록된 선택교과가 없어요.</span>';
+  }
+  async function downloadElectiveTemplate() {
+    if (!planKeys().length) { elSel.needCur = true; renderElective(); return; }
+    const plan = planOf(elSel.entry); const Y = elSel.year;
+    if (!plan || !Y) return;
+    let X;
+    try { X = await loadXlsx(); } catch (e) { elLog('err', `엑셀 도구를 불러오지 못했어요. (${esc(e.message)})`); return; }
+    const terms = [1, 2].map((tm) => ({ tm, groups: electiveGroups(plan, Y, tm) })).filter((x) => x.groups.length);
+    const cols = []; // { term, slot }
+    for (const { tm, groups } of terms) { const n = groups.reduce((a, g) => a + g.pick, 0); for (let i = 1; i <= n; i += 1) cols.push({ term: tm, slot: i }); }
+    const header = ['학년', '반', '번호', '이름', ...cols.map((c) => `${c.term}학기 선택${c.slot}`)];
+    const now = gradeOfEntry(elSel.entry);
+    const list = students().filter((s) => s.grade === now).sort((a, b) => a.cls - b.cls || a.no - b.no);
+    const rows = list.map((s) => {
+      // 이미 등록한 같은 학년 선택교과가 있으면 채워 둠 (고쳐서 다시 올리기 쉽게)
+      const had = ((elective && elective.rows[studentKey(s.grade, s.cls, s.no)]) || []).filter((x) => x[3] === Y);
+      return [s.grade, s.cls, s.no, s.name || '', ...cols.map((c) => { const mine = had.filter((x) => x[0] === c.term).sort((a, b) => a[1] - b[1]); return mine[c.slot - 1] ? mine[c.slot - 1][2] : ''; })];
+    });
+    const ws = X.utils.aoa_to_sheet([header, ...rows]);
+    ws['!cols'] = header.map((h, i) => ({ wch: i < 3 ? 6 : i === 3 ? 10 : 16 }));
+    // 과목 목록: 묶음마다 고를 수 있는 과목
+    const lists = []; const listHead = [];
+    for (const { tm, groups } of terms) {
+      let from = 1;
+      for (const g of groups) {
+        const to = from + g.pick - 1;
+        listHead.push(`${tm}학기 선택${from}${to > from ? `~${to}` : ''} · ${g.name} (${g.pick}과목 고름)`);
+        lists.push(g.courses);
+        from = to + 1;
+      }
+    }
+    const maxLen = Math.max(0, ...lists.map((l) => l.length));
+    const ws2 = X.utils.aoa_to_sheet([listHead, ...[...Array(maxLen).keys()].map((r) => lists.map((l) => l[r] || ''))]);
+    ws2['!cols'] = listHead.map(() => ({ wch: 30 }));
+    const guide = [
+      [`${elSel.entry}학년도 입학생 교육과정 · ${Y}학년 선택교과 양식`],
+      ['한 학생이 한 줄이에요. 학년·반·번호는 지금 학년 기준으로 적어 주세요. (이름 칸은 확인용이라 읽지 않아요)'],
+      ['"1학기 선택1"처럼 학기마다 고른 과목 이름을 한 칸에 하나씩 적어요. 순서는 상관없어요.'],
+      ['과목 이름은 "과목 목록" 시트에 있는 이름과 똑같이 적어 주세요. (띄어쓰기·Ⅰ/I 차이는 괜찮아요)'],
+      ['다 채우면 성적분석 › [선택교과 등록] › "채운 양식 올리기"로 올려요. 다시 올리면 파일에 있는 학생만 새 내용으로 바뀌어요.'],
+      ['시트 이름("' + `${Y}학년 선택교과` + '")으로 어느 학년 과목인지 알아보니 시트 이름은 바꾸지 말아 주세요.'],
+    ];
+    const ws3 = X.utils.aoa_to_sheet(guide);
+    ws3['!cols'] = [{ wch: 100 }];
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, `${Y}학년 선택교과`);
+    X.utils.book_append_sheet(wb, ws2, '과목 목록');
+    X.utils.book_append_sheet(wb, ws3, '안내');
+    const blob = new Blob([X.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const name = `선택교과_양식_${elSel.entry}입학_${Y}학년.xlsx`;
+    const done = (saved) => elLog('ok', `양식을 저장했어요. (${esc(saved)}) 채운 뒤 아래 "채운 양식 올리기"로 올려 주세요.`);
+    if (window.showSaveFilePicker) {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: '엑셀 파일', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }] });
+        const w = await h.createWritable(); await w.write(blob); await w.close();
+        done(name); return;
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `elective-form-${elSel.entry}-grade${Y}.xlsx`; // 내려받기는 한글 이름이 무시되는 브라우저가 있어 영문 이름
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    done(a.download);
+  }
+  // 채운 양식 올리기
   async function readElectiveFile(f) {
+    let got;
     try {
       const X = await loadXlsx();
       const wb = X.read(new Uint8Array(await f.arrayBuffer()), { type: 'array' });
-      const got = parseElectiveBook(X, wb, f.name);
-      if (!got) { toast(`${f.name}: 선택과목을 찾지 못했어요. 첫 줄에 학년 · 반 · 번호 · 학기 · 과목 칸이 있는 엑셀인지 확인해 주세요.`, 'err'); return; }
-      await saveElective(got);
-      toast(`${f.name}: 선택과목 ${electiveSummary(got)} (신청 ${got.count}건)을 불러왔어요.`);
+      got = parseElectiveBook(X, wb, f.name);
     } catch (e) {
-      toast(`${f.name}: 읽지 못했어요. (${e.message})`, 'err');
+      elLog('err', `${esc(f.name)}: 읽지 못했어요. (${esc(e.message)})`);
       return;
     }
+    if (!got) { elLog('err', `${esc(f.name)}: 선택교과를 찾지 못했어요. [양식 내려받기]로 받은 양식에 채운 파일인지 확인해 주세요. (첫 줄에 학년 · 반 · 번호 · "1학기 선택1" 같은 칸이 있어야 해요)`); return; }
+    if (!got.count) { elLog('warn', `${esc(f.name)}: 양식은 맞지만 적힌 과목이 없어요. 학생마다 고른 과목 이름을 채워 주세요.`); return; }
+    const n = got.count;
+    const { unknown, noPlan } = electiveUnknown(got);
+    try { await saveElective(got); } catch (e) { elLog('err', `저장하지 못했어요. (${esc(e.message)})`); return; }
+    let html = `${esc(f.name)}: ${got.year ? `${got.year}학년 선택교과 · ` : ''}${esc(electiveSummary(got))} (신청 ${n}건)을 등록했어요. 예상 등급 계산에서 신청한 과목을 자동으로 골라요.`;
+    const warns = [];
+    if (unknown.size) warns.push(`교육과정 선택 묶음에 없는 과목: ${[...unknown.entries()].slice(0, 8).map(([c, k]) => `${esc(c)}(${k}명)`).join(', ')}${unknown.size > 8 ? ` 외 ${unknown.size - 8}개` : ''} — "과목 목록" 시트의 이름과 똑같이 고쳐서 다시 올려 주세요.`);
+    if (noPlan) warns.push(`교육과정이 없는 학년의 학생 ${noPlan}명은 교육과정을 편성한 뒤 맞춰 볼 수 있어요.`);
+    if (warns.length) html += `<br>${warns.join('<br>')}`;
+    elLog(warns.length ? 'warn' : 'ok', html);
     if (design && !$('designModal').classList.contains('closed')) { resetPlanned(); renderDesign(); }
+    renderElectiveNow();
     render();
   }
+  $('btnElective').addEventListener('click', openElective);
   $('electiveFile').addEventListener('change', (e) => { if (e.target.files[0]) readElectiveFile(e.target.files[0]); e.target.value = ''; });
-  $('regElective').addEventListener('click', async (e) => {
-    const b = e.target.closest('button[data-el]');
-    if (!b) return;
-    if (b.dataset.el === 'open') { $('electiveFile').click(); return; }
-    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 지워요'; return; }
-    elective = null;
-    try { await LocalStore.set('elective', null); toast('선택과목을 지웠어요.'); } catch (err) { toast(`지우지 못했어요. (${err.message})`, 'err'); }
-    render();
+  $('elForm').addEventListener('change', (e) => {
+    if (e.target.hasAttribute('data-el-entry')) { elSel.entry = e.target.value; elSel.year = null; renderElective(); }
+    if (e.target.hasAttribute('data-el-year')) { elSel.year = Number(e.target.value); renderElective(); }
   });
+  $('electiveModal').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-el-act]');
+    if (!b) return;
+    const act = b.dataset.elAct;
+    if (act === 'download') downloadElectiveTemplate();
+    else if (act === 'pick') $('electiveFile').click();
+    else if (act === 'toCur') { closeModal('electiveModal'); openCurriculum(elSel.entry); }
+    else if (act === 'clear') {
+      if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 지워요'; return; }
+      elective = null;
+      try { await LocalStore.set('elective', null); elLog('ok', '등록된 선택교과를 지웠어요.'); } catch (err) { elLog('err', `지우지 못했어요. (${esc(err.message)})`); }
+      renderElectiveNow(); render();
+    }
+  });
+  // 창 안에 끌어다 놓기 (화면 전체의 "성적 추가"로 넘기지 않음)
+  const elDrop = $('elDrop');
+  for (const ev of ['dragenter', 'dragover']) elDrop.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); elDrop.classList.add('over'); });
+  elDrop.addEventListener('dragleave', () => elDrop.classList.remove('over'));
+  elDrop.addEventListener('drop', (e) => { e.preventDefault(); e.stopPropagation(); elDrop.classList.remove('over'); if (e.dataTransfer.files[0]) readElectiveFile(e.dataTransfer.files[0]); });
+  $('regElective').addEventListener('click', (e) => { if (e.target.closest('button[data-el="open"]')) openElective(); });
 
   // ───────── 성적 파일 (공유 캘린더 성적분석의 "성적 파일"과 같은 형식) ─────────
   //   고른 학년의 성적(+ 학교 교육과정 · 선택과목)을 파일 하나로 → 다른 선생님은 [성적 추가]에 올리면 합쳐짐
@@ -3675,7 +3890,7 @@ const NaesinParser = (() => {
     const el = cleanElective(body.electives);
     if (el) await saveElective({ ...el, source: 'pack' });
     pendingOps.push({ type: 'pack' });
-    addLog(`${name}: 성적 파일에서 ${describeStudents(incoming)} 등록${curKeys.length ? ` · 학교 교육과정(${curKeys.join('·')}학년도 입학생)` : ''}${el ? ` · 선택과목(${electiveSummary(el)})` : ''}${curKeys.length || el ? '도 불러왔어요' : ''}`, 'ok');
+    addLog(`${name}: 성적 파일에서 ${describeStudents(incoming)} 등록${curKeys.length ? ` · 학교 교육과정(${curKeys.join('·')}학년도 입학생)` : ''}${el ? ` · 선택교과(${electiveSummary(el)})` : ''}${curKeys.length || el ? '도 불러왔어요' : ''}`, 'ok');
     return true;
   }
   // 올리기 칸에서 받은 성적 파일 (비밀번호로 잠긴 파일은 비밀번호를 받은 뒤에 합침)
@@ -3733,8 +3948,8 @@ const NaesinParser = (() => {
     if (all.length > 1) html += `<div class="d-card"><b>넣을 학년</b><div class="chips">${all.map((g) => `<label class="chip${sel.includes(g) ? ' on' : ''}"><input type="checkbox" data-pg="${g}"${sel.includes(g) ? ' checked' : ''}> ${g}학년</label>`).join('')}</div></div>`;
     html += `<div class="d-card"><b>들어가는 내용</b><p style="margin:0;font-size:13px">${sel.length ? esc(describeStudents(chosen)) : '학년을 골라 주세요.'}</p>`;
     if (curKeys.length) html += `<label class="pk-opt"><input type="checkbox" data-pk="cur"${packSel.cur ? ' checked' : ''}><span>학교 교육과정도 함께 넣기 (${esc(curKeys.join('·'))}학년도 입학생) — 예상 등급 계산에 써요</span></label>`;
-    if (elPart) html += `<label class="pk-opt"><input type="checkbox" data-pk="el"${packSel.el ? ' checked' : ''}><span>학생 선택과목도 함께 넣기 (${esc(electiveSummary(elPart))}) — 받은 선생님의 예상 등급 계산에서 신청한 과목이 자동으로 골라져요</span></label>`;
-    else html += '<p class="muted" style="margin:8px 0 0">학생 선택과목은 들어가지 않아요. (넣으려면 [등록된 성적]에서 선택과목 엑셀을 먼저 올려 주세요)</p>';
+    if (elPart) html += `<label class="pk-opt"><input type="checkbox" data-pk="el"${packSel.el ? ' checked' : ''}><span>학생 선택교과도 함께 넣기 (${esc(electiveSummary(elPart))}) — 받은 선생님의 예상 등급 계산에서 신청한 과목이 자동으로 골라져요</span></label>`;
+    else html += '<p class="muted" style="margin:8px 0 0">학생 선택교과는 들어가지 않아요. (넣으려면 위쪽 [선택교과 등록]에서 먼저 등록해 주세요)</p>';
     html += '</div>';
     $('packOpts').innerHTML = html;
     renderPackPwNote();
