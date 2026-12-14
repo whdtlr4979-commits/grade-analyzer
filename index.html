@@ -24,7 +24,10 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
   .topbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
   .topbar h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-  .topbar .sub { color: var(--label3); font-size: 12px; }
+  .topbar .sub { color: var(--label3); font-size: 12px; flex: 0 1 auto; min-width: 0; }
+  .topbar .btn, .topbar h1 { flex: none; white-space: nowrap; }
+  .topbar .ver { white-space: nowrap; }
+  @media (min-width: 900px) { .topbar { flex-wrap: nowrap; } } /* 넓은 화면: 단추는 한 줄, 설명 글이 줄바꿈 */
   .spacer { flex: 1; }
   .btn { border: 0; border-radius: 10px; padding: 8px 14px; background: var(--fill); color: var(--label); font-weight: 600; cursor: pointer; }
   .btn:hover { background: rgba(118,118,128,0.2); }
@@ -305,6 +308,14 @@
   .course .vals { color: var(--label3); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .course .vals b { color: var(--label); font-weight: 600; }
 
+  /* 교과 조합별 등급 */
+  .combo-table { margin-top: 10px; }
+  .combo-table td.strong { font-weight: 700; color: var(--blue); }
+  .combo-table td.muted-cell { color: var(--label3); font-size: 12px; }
+  .file-guide .tag.pk { background: var(--green-tint); color: var(--green-text); }
+  .file-guide .tag.el { background: var(--fill); color: var(--label2); }
+  .reg-extra { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--label2); }
+  .foot-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; }
   /* 교육과정·예상 등급 모달 */
   .modal-wrap { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.35); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
   .modal-wrap.closed { display: none; }
@@ -339,6 +350,24 @@
   .chip input.g { width: 52px; border: 0 !important; border-radius: 7px; text-align: center; font-weight: 600; padding: 3px 4px !important; }
   .fill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
   .fill-row button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--fill); font-weight: 700; cursor: pointer; }
+  .fill-row button.clear { width: auto; padding: 0 12px; border-radius: 15px; margin-left: 4px; background: var(--red-tint); color: var(--red-text); font-size: 12.5px; }
+  .fill-row button.clear:disabled { opacity: .4; cursor: default; }
+  .elective-note { margin: 8px 0 2px; padding: 8px 10px; border-radius: 10px; background: #fff; font-size: 12.5px; line-height: 1.6; }
+  .elective-note .btn.small { padding: 2px 8px; margin-left: 2px; }
+  .auto-tag { font-size: 10px; font-weight: 700; color: var(--green-text); background: var(--green-tint); border-radius: 5px; padding: 1px 5px; }
+  /* 여러 명 PDF · 성적 파일 */
+  .modal input.wide { width: 100%; border: 1px solid var(--sep); background: #fff; border-radius: 10px; padding: 8px 12px; font: inherit; }
+  .batch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .d-card > .batch-head b { font-size: 14px; }
+  .batch-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .batch-list button { border: 1.5px solid transparent; background: #fff; border-radius: 9px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; color: var(--label); }
+  .batch-list button.on { border-color: var(--blue); background: var(--blue-tint); color: var(--blue); font-weight: 600; }
+  .pk-opt { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: 13px; cursor: pointer; line-height: 1.5; }
+  .pk-opt input { margin-top: 3px; }
+  #printBatch { display: none; }
+  body.batch #main, body.batch #uploadWrap, body.batch #boot { display: none !important; }
+  body.batch #printBatch { display: block; }
+  .stu-print + .stu-print { break-before: page; }
   .design-result { position: sticky; bottom: -1px; margin-top: 8px; background: rgba(29,29,31,0.92); color: #fff; border-radius: 20px; padding: 14px 18px; text-align: center; }
   .design-result .k { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 600; margin-bottom: 4px; }
   .design-result .n { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -363,7 +392,9 @@
   body.printing .two-col { grid-template-columns: 1fr 1fr; gap: 0 10px; }
   body.printing .charts { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
   body.printing .chart svg { max-height: 140px; }
-  body.printing #nsTermChart svg { max-height: 170px; }
+  body.printing #nsTermChart svg, body.printing [data-pid=nsTermChart] svg { max-height: 170px; }
+  body.printing .toast { display: none !important; }
+  body.printing .combo-table th, body.printing .combo-table td { padding: 3px 3px; font-size: 10px; white-space: normal; }
   body.printing .big-nums { margin-top: 8px; padding: 8px 14px; }
   body.printing .big-nums .n { font-size: 24px; }
   body.printing .hbar { margin: 4px 0; }
@@ -371,7 +402,7 @@
   body.printing .course { padding: 2px 0; }
   body.printing .sum { height: 112px; min-width: 0; flex: 1 1 0; }
   body.printing .sum .l { min-width: 74px; }
-  body.printing #nsEmpty, body.printing #mockEmpty { display: none !important; }
+  body.printing #nsEmpty, body.printing #mockEmpty, body.printing [data-pid=nsEmpty], body.printing [data-pid=mockEmpty] { display: none !important; }
   body.printing th, body.printing td { padding: 5px 6px; }
   body.printing.landscape th, body.printing.landscape td { padding: 3px 6px; } /* 반 전체 가로: 한 반이 한 쪽에 들어가도록 */
   body.printing select { appearance: none; border: 0; padding: 0; background: transparent; font-weight: 600; }
@@ -383,7 +414,7 @@
   }
 </style>
 
-<script>window.APP = { version: '2026.11.25-pc10' };</script>
+<script>window.APP = { version: '2026.12.14-pc11' };</script>
 </head>
 <body>
 <div class="wrap">
@@ -407,19 +438,24 @@
   <div id="uploadWrap" class="no-print hidden">
   <section class="card" id="uploadCard" role="dialog" aria-labelledby="uploadTitle">
     <div class="card-head">
-      <div><h2 id="uploadTitle">성적 파일 올리기</h2><p>내신 엑셀과 모의고사 PDF를 여러 개 한꺼번에 올려도 돼요. 같은 반(모의고사는 같은 회차·같은 반)을 다시 올리면 새 파일로 바뀌어요.</p></div>
+      <div><h2 id="uploadTitle">성적 파일 올리기</h2><p>내신 엑셀과 모의고사 PDF를 여러 개 한꺼번에 올려도 돼요. 같은 반(모의고사는 같은 회차·같은 반)을 다시 올리면 새 파일로 바뀌어요. 다른 선생님께 받은 성적 파일(.json)과 선택과목 엑셀도 여기에 올려요.</p></div>
       <button class="x-btn hidden" id="uploadClose" title="닫기" aria-label="닫기">✕</button>
     </div>
     <div class="drop" id="drop">
       <b>여기에 엑셀·PDF 파일을 끌어다 놓거나 눌러서 고르세요</b>
-      <span>내신은 엑셀(.xlsx), 모의고사는 PDF · 여러 파일을 한꺼번에 올려도 돼요</span>
+      <span>내신은 엑셀(.xlsx), 모의고사는 PDF, 성적 파일은 .json · 여러 파일을 한꺼번에 올려도 돼요</span>
     </div>
     <div class="file-guide">
       <div class="row"><span class="tag ns">내신</span><span class="path"><span class="crumb">나이스</span><i>›</i><span class="crumb">학교생활기록부</span><i>›</i><span class="crumb">학생부 항목별 조회</span><i>›</i><span class="crumb">교과학습발달상황</span><i>›</i><span class="crumb">XLS 저장</span></span></div>
       <div class="row"><span class="tag mk">모의고사</span><span class="path">반별 성적일람표 PDF <span class="muted">(전국연합학력평가 성적일람표(학급별) · 3·6·9월 양식과 10월 양식 모두 · 한 반이 한 쪽)</span></span></div>
+      <div class="row"><span class="tag pk">성적 파일</span><span class="path">다른 선생님이 [등록된 성적 › 성적 파일 만들기]로 만든 .json <span class="muted">(지금 있는 성적은 그대로 두고, 파일에 들어 있는 반만 바뀌어요)</span></span></div>
+      <div class="row"><span class="tag el">선택과목</span><span class="path">학생별 신청 과목 엑셀 <span class="muted">(첫 줄에 학년 · 반 · 번호 · 학기 · 과목 칸 · 예상 등급 계산에서 신청한 과목을 자동으로 골라요 · 없어도 돼요)</span></span></div>
     </div>
     <div class="notice-warn" role="note">⚠️ 성적은 <b>지금 쓰는 이 브라우저에만</b> 저장돼요. <b>브라우저가 바뀌거나</b>(크롬 ↔ 엣지), <b>브라우저 프로필(사용자)이 바뀌거나</b>, 시크릿 창이나 다른 PC에서 열면 성적이 보이지 않아요. 그때는 파일을 <b>다시 등록</b>하거나 [백업] 파일로 옮겨 주세요.</div>
     <input type="file" id="file" accept=".pdf,.xlsx,.xls,.json,application/pdf" multiple hidden>
+    <div class="log hidden" id="packPwBox"><div class="warn"><span id="packPwText"></span>
+      <div class="bk-row" style="margin-top:8px"><input type="password" id="packPw" placeholder="성적 파일 비밀번호" autocomplete="off" aria-label="성적 파일 비밀번호"><button class="btn small primary" id="packPwOk">열기</button><button class="btn small" id="packPwNo">취소</button></div>
+      <div class="err-text hidden" id="packPwErr" style="margin-top:6px"></div></div></div>
     <div class="log" id="log"></div>
     <ol class="steps" id="howto">
       <li>내신: 위 경로로 저장한 교과학습발달상황 엑셀을 반마다 올려요. 학년·반·번호·학기·과목은 엑셀에서 자동으로 읽어요.</li>
@@ -440,6 +476,7 @@
         <button class="btn small" id="prevStu" title="이전 학생">◀</button>
         <button class="btn small" id="nextStu" title="다음 학생">▶</button>
         <span class="spacer"></span>
+        <button class="btn small hidden" id="btnBatch" title="반 전체나 고른 학생들의 학생별 성적을 PDF 하나로 저장">여러 명 PDF</button>
         <input type="search" id="search" placeholder="이름으로 찾기" aria-label="이름으로 찾기">
       </div>
       <div class="search-results" id="searchResults"></div>
@@ -454,8 +491,9 @@
         <h2 class="sec-title">내신</h2>
         <div class="two-col">
           <section class="card">
-            <div class="card-head"><div><h2>전교과 전학년 내신 등급</h2><p>과목별 평균 등급 · 학점 가중 평균</p></div><button class="btn small primary no-print" id="btnDesign">예상 등급 계산</button></div>
+            <div class="card-head"><div><h2>전교과 전학년 내신 등급</h2><p>과목별 평균 등급 · 교과 조합별 등급 · 이수단위(학점) 가중 평균</p></div><button class="btn small primary no-print" id="btnDesign">예상 등급 계산</button></div>
             <div class="scroll-x"><table id="nsSubjTable"></table></div>
+            <div class="scroll-x combo-table"><table id="nsComboTable"></table></div>
             <div class="big-nums" id="nsBig"></div>
           </section>
           <section class="card">
@@ -525,12 +563,13 @@
       <div class="reg-body">
       <div class="reg-bar"><div class="tabs hidden" id="regGradeTabs"></div><span class="muted">반별 학생 수 (내신 · 모의고사 회차)</span></div>
       <div class="scroll-x"><table id="regTable"></table></div>
+      <div class="reg-extra" id="regElective"></div>
       <div class="foot">
         <span>성적은 이 컴퓨터의 이 브라우저에만 저장돼요. 브라우저의 "인터넷 사용 기록(쿠키·사이트 데이터) 삭제"를 하면 지워지니, 가끔 [백업]으로 파일을 남겨 두세요.</span>
-        <button class="btn small danger" id="btnReset">성적 데이터 삭제</button>
+        <span class="foot-btns"><button class="btn small" id="btnPack" title="고른 학년 성적을 파일 하나로 저장해 다른 선생님께 건네기">성적 파일 만들기</button><button class="btn small danger" id="btnReset">성적 데이터 삭제</button></span>
       </div>
       <div class="confirm hidden" id="resetConfirm">
-        이 브라우저에 저장된 내신·모의고사 성적이 모두 지워져요. 백업 파일이 없으면 되돌릴 수 없어요. (학교 교육과정은 남아요)
+        이 브라우저에 저장된 내신·모의고사 성적과 선택과목이 모두 지워져요. 백업 파일이 없으면 되돌릴 수 없어요. (학교 교육과정은 남아요)
         <div style="display:flex; gap:8px; margin-top:10px">
           <button class="btn small" id="resetNo">취소</button>
           <button class="btn small" style="background:var(--red);color:#fff" id="resetYes">삭제</button>
@@ -540,6 +579,8 @@
      </details>
     </section>
   </div>
+  <!-- 여러 명 PDF: 인쇄하는 동안만 학생별 화면을 학생마다 복사해 둠 -->
+  <div id="printBatch"></div>
 </div>
 
 <!-- 학교 교육과정 입력 -->
@@ -573,6 +614,41 @@
     <div class="design-result" id="designResult"></div>
   </section>
 </div>
+
+<!-- 여러 명 PDF -->
+<div class="modal-wrap closed no-print" id="batchModal">
+  <section class="card modal" role="dialog" aria-modal="true" aria-labelledby="batchTitle" style="width:min(720px,100%)">
+    <div class="card-head">
+      <div><h2 id="batchTitle">여러 명 PDF로 저장</h2><p>학생마다 학생별 화면과 같은 모양(내신 + 모의고사)으로, 고른 학생들을 PDF 하나에 이어 붙여요. 학생마다 새 쪽에서 시작해요.</p></div>
+      <button class="x-btn" data-close="batchModal" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div class="tabs" id="batchScope" style="margin-bottom:12px"><button data-scope="class" class="on">반 전체</button><button data-scope="pick">학생 고르기</button></div>
+    <div id="batchBody"></div>
+    <button class="btn primary" id="batchGo" style="width:100%;padding:11px;margin-top:4px"></button>
+    <p class="muted" style="margin:8px 0 0">인쇄 창이 뜨면 대상(프린터)을 "PDF로 저장"으로 고르고 저장하세요. 모의고사는 학생별 화면에서 고른 회차로 나와요. 학생이 많으면 인쇄 창이 뜨기까지 조금 걸려요.</p>
+  </section>
+</div>
+
+<!-- 성적 파일 만들기 -->
+<div class="modal-wrap closed no-print" id="packModal">
+  <section class="card modal" role="dialog" aria-modal="true" aria-labelledby="packTitle" style="width:min(600px,100%)">
+    <div class="card-head">
+      <div><h2 id="packTitle">성적 파일 만들기</h2><p>이 브라우저에 올린 성적 중 고른 학년을 파일 하나로 저장해요. 다른 선생님은 이 파일을 [성적 추가]에 올리면 돼요. 그 선생님이 이미 올린 성적은 지워지지 않고, 파일에 들어 있는 반만 바뀌어요.</p></div>
+      <button class="x-btn" data-close="packModal" title="닫기" aria-label="닫기">✕</button>
+    </div>
+    <div id="packOpts"></div>
+    <div class="d-card">
+      <b>비밀번호 (권장)</b>
+      <p class="muted" style="margin:0 0 8px">학생 성적이 들어 있어서, 비밀번호를 정하면 비밀번호를 아는 선생님만 파일을 열 수 있어요.</p>
+      <div class="bk-row"><input type="password" id="packPw1" placeholder="비밀번호" autocomplete="new-password" aria-label="성적 파일 비밀번호"><input type="password" id="packPw2" placeholder="비밀번호 한 번 더" autocomplete="new-password" aria-label="성적 파일 비밀번호 확인"></div>
+      <p class="muted" id="packPwNote" style="margin:6px 0 0"></p>
+    </div>
+    <div class="log" id="packLog"></div>
+    <button class="btn primary" id="packSave" style="width:100%;padding:11px;margin-top:8px">성적 파일 저장</button>
+    <p class="muted" style="margin:8px 0 0">[백업]은 이 브라우저의 성적 전체를 통째로 옮길 때, 성적 파일은 일부 학년을 다른 선생님께 건넬 때 써요.</p>
+  </section>
+</div>
+<input type="file" id="electiveFile" accept=".xlsx,.xls" hidden>
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
@@ -1265,14 +1341,29 @@ const NaesinParser = (() => {
     const all = [...fileList];
     openUpload(false); // 읽는 과정과 결과가 보이도록 (화면 아무 데나 떨어뜨린 경우에도)
     $('log').innerHTML = ''; // 이어서 올리면 이전 기록은 지우고 이번에 올린 파일 결과만
-    const backups = all.filter((x) => /\.json$/i.test(x.name));
-    if (backups.length) { closeUpload(); readBackup(backups[0]); if (all.length === backups.length) return; }
-    for (const f of all.filter((x) => !isPdf(x) && !isExcel(x) && !/\.json$/i.test(x.name))) addLog(`${f.name}: 엑셀(.xlsx)이나 PDF 파일만 올릴 수 있어요. (백업 파일은 .json)`, 'err');
     let changed = false;
-    for (const f of all.filter(isExcel)) changed = (await readExcel(f)) || changed;
+    let elChanged = false;
+    // .json: 성적 파일(다른 선생님께 받은 일부 학년) · 백업 파일(이 브라우저 전체) · 교육과정 파일
+    const jsons = all.filter((x) => /\.json$/i.test(x.name));
+    let backup = null;
+    for (const f of jsons) {
+      let data = null;
+      try { data = JSON.parse(await f.text()); } catch { /* 아래에서 안내 */ }
+      const type = data && data.type;
+      if (type === PACK_TYPE) changed = (await readPack(f.name, data)) || changed;
+      else if (type === BACKUP_TYPE) backup = backup || f;
+      else if (type === 'grade-analyzer-curriculum') addLog(`${f.name}: 교육과정 파일이에요. [교육과정] 창의 "파일 불러오기"로 올려 주세요.`, 'err');
+      else addLog(`${f.name}: 성적 파일이나 백업 파일이 아니에요. [등록된 성적 › 성적 파일 만들기]나 [백업]으로 만든 .json 파일을 올려 주세요.`, 'err');
+    }
+    for (const f of all.filter((x) => !isPdf(x) && !isExcel(x) && !/\.json$/i.test(x.name))) addLog(`${f.name}: 엑셀(.xlsx)이나 PDF 파일만 올릴 수 있어요. (성적 파일·백업 파일은 .json)`, 'err');
+    for (const f of all.filter(isExcel)) {
+      const r = await readExcel(f);
+      if (r === 'elective') elChanged = true; else changed = r || changed;
+    }
     const pdfs = all.filter(isPdf);
     if (pdfs.length) changed = (await readPdfs(pdfs)) || changed;
-    if (changed) { await persist(); render(); }
+    if (changed) { await persist(); render(); } else if (elChanged) render();
+    if (backup) { if (jsons.length === all.length && !changed) closeUpload(); readBackup(backup); }
   }
 
   // 내신 엑셀 하나 읽기 → 바뀌었으면 true
@@ -1287,6 +1378,17 @@ const NaesinParser = (() => {
         const r = NaesinParser.parseRows(rows);
         if (r.students.length) { found = r; break; }
         if (!found && r.classes.length) found = r;
+      }
+      // 내신이 아니면: 선택과목 엑셀(학년·반·번호·학기·과목 칸)인지 봄
+      if (!found || !found.students.length) {
+        const el = parseElectiveBook(X, wb, f.name);
+        if (el) {
+          const n = el.count;
+          await saveElective(el);
+          line.className = 'ok';
+          line.textContent = `${f.name}: 선택과목 ${electiveSummary(el)} (신청 ${n}건)을 불러왔어요. 예상 등급 계산에서 신청한 과목을 자동으로 골라요.`;
+          return 'elective';
+        }
       }
       if (!found || !found.classes.length) {
         line.className = 'err';
@@ -1466,6 +1568,17 @@ const NaesinParser = (() => {
     const cs = g.reduce((a, e) => a + (e.credit || 1), 0);
     return cs ? g.reduce((a, e) => a + e.grade * (e.credit || 1), 0) / cs : null;
   }
+  // 교과 조합별 등급 (공유 캘린더와 같은 조합): 석차등급이 있는 과목만, 학점(이수단위) 가중 평균
+  const NS_COMBOS = [
+    { id: 'all', label: '전교과', cats: null },
+    { id: 'kemsc', label: '국수영사과', cats: ['국어', '수학', '영어', '사회', '과학'] },
+    { id: 'kems', label: '국수영사', cats: ['국어', '수학', '영어', '사회'] },
+    { id: 'kemc', label: '국수영과', cats: ['국어', '수학', '영어', '과학'] },
+  ];
+  function comboOf(entries, cats) {
+    const list = (cats ? entries.filter((e) => cats.includes(e.category)) : entries).filter((e) => e.grade != null);
+    return { avg: wavg(list), credits: list.reduce((a, e) => a + (e.credit || 1), 0), count: list.length };
+  }
   function convert5to9(g5) {
     const a = GRADE_CONV_TABLE;
     if (g5 <= a[0].g5) return a[0].g9;
@@ -1513,6 +1626,7 @@ const NaesinParser = (() => {
     $('btnAdd').classList.toggle('hidden', !has);
     $('btnCur').classList.toggle('hidden', !has);
     $('btnPrint').classList.toggle('hidden', !has);
+    $('btnBatch').classList.toggle('hidden', !has);
     $('btnBackup').classList.toggle('hidden', !has);
     // 올리기 칸: 성적이 없으면 화면에 그대로, 있으면 "PDF 추가"로 여는 모달
     $('uploadWrap').classList.toggle('as-modal', has);
@@ -1568,6 +1682,12 @@ const NaesinParser = (() => {
     const subjAvg = NS_SUBJECTS.map((c) => ({ c, v: wavg(ns.entries.filter((e) => e.category === c)) }));
     $('nsSubjTable').innerHTML = `<thead><tr>${NS_SUBJECTS.map((c) => `<th><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:7px;height:7px;border-radius:50%;background:${color(c)};display:inline-block"></i>${c}</span></th>`).join('')}</tr></thead>
       <tbody><tr>${subjAvg.map((x) => `<td>${f2(x.v)}</td>`).join('')}</tr></tbody>`;
+    // 교과 조합별 등급 (이수단위 반영)
+    const combos = NS_COMBOS.map((c) => ({ c, r: comboOf(ns.entries, c.cats) }));
+    $('nsComboTable').innerHTML = `<thead><tr><th class="l">교과 조합 · 이수단위 반영</th>${combos.map(({ c }) => `<th>${c.label}</th>`).join('')}</tr></thead><tbody>
+      <tr><td class="l">${scale}등급제 평균</td>${combos.map(({ c, r }) => `<td${c.id === 'all' ? ' class="strong"' : ''}>${f2(r.avg)}</td>`).join('')}</tr>
+      ${scale === 5 ? `<tr><td class="l">9등급제 환산</td>${combos.map(({ r }) => `<td class="muted-cell">${r.avg == null ? '–' : f2(convert5to9(r.avg))}</td>`).join('')}</tr>` : ''}
+      <tr><td class="l">반영 학점 (과목 수)</td>${combos.map(({ r }) => `<td class="muted-cell">${r.count ? `${r.credits}학점 (${r.count})` : '–'}</td>`).join('')}</tr></tbody>`;
     const all = wavg(ns.entries);
     $('nsBig').innerHTML = `<div><div class="k">전체 내신 평균 · ${scale}등급제</div><div class="n" style="color:var(--blue)">${f2(all)}</div></div>${
       scale === 5 && all != null ? `<div><div class="k">9등급제 환산</div><div class="n" style="color:var(--label4)">${f2(convert5to9(all))}</div></div>` : ''}`;
@@ -1654,30 +1774,36 @@ const NaesinParser = (() => {
       });
       const any = pts.find((p) => p.s);
       const useStd = pts.some((p) => p.s && p.s.std != null);
+      const usePct = pts.some((p) => p.s && p.s.pct != null);
       const max = any.s.category === '국어' || any.s.category === '수학' ? 150 : 80;
       const color = COLORS[any.s.category] || COLORS.기타;
       return `<div class="chart"><h3><i style="background:${color}"></i>${esc(label)} 모의고사 등급</h3>
-        <div class="legend">${useStd ? '막대: 표준점수 · ' : ''}선: 등급</div>${chartSvg(pts, color, max, useStd)}</div>`;
+        <div class="legend">${[useStd && '막대: 표준점수(표)', usePct && '백분위(백)', '선: 등급'].filter(Boolean).join(' · ')}</div>${chartSvg(pts, color, max, useStd)}</div>`;
     }).join('');
   }
 
   // 막대(점수) + 선(등급, 1등급이 위) — 공유 캘린더 모의고사 차트와 같은 구성
+  //   막대 아래쪽 숫자: 표준점수(표), 그 아래 색 숫자: 백분위(백)
   function chartSvg(pts, color, max, useStd) {
-    const W = 320; const H = 172; const top = 16; const bottom = 26; const plotH = H - top - bottom;
+    const hasPct = pts.some((p) => p.s && p.s.pct != null);
+    // 백분위 줄이 있으면 그만큼 그래프를 키워서 등급 선 높이는 그대로 둠
+    const W = 320; const H = hasPct ? 184 : 172; const top = 16; const bottom = 26; const plotH = H - top - bottom;
     const slot = (W - 16) / Math.max(1, pts.length);
     const cx = (i) => 8 + slot * i + slot / 2;
-    // 등급 선은 위쪽 띠에만 그림: 9등급이어도 점·"9등급" 글자가 막대 아래쪽의 표준점수 숫자와 회차 이름을 가리지 않게
-    const lineH = plotH - 40;
+    // 등급 선은 위쪽 띠에만 그림: 9등급이어도 점·"9등급" 글자가 막대 아래쪽의 표준점수·백분위 숫자와 회차 이름을 가리지 않게
+    const lineH = plotH - (hasPct ? 52 : 40);
     const gy = (g) => top + ((Math.min(9, Math.max(1, g)) - 1) / 8) * lineH;
-    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="회차별 점수와 등급">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${hasPct ? '회차별 표준점수·백분위와 등급' : '회차별 점수와 등급'}">`;
     svg += `<line x1="8" x2="${W - 8}" y1="${top + plotH}" y2="${top + plotH}" stroke="rgba(60,60,67,0.18)"/>`;
     pts.forEach((p, i) => {
       const v = p.s && useStd ? p.s.std : null;
+      const pct = p.s ? p.s.pct : null;
       if (v != null) {
         const h = Math.max(2, Math.min(1, v / max) * plotH);
         svg += `<rect x="${cx(i) - 9}" y="${top + plotH - h}" width="18" height="${h}" rx="4" fill="${color}33"/>`;
-        svg += `<text x="${cx(i)}" y="${top + plotH - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="#6E6E73">${esc(v)}</text>`;
+        svg += `<text x="${cx(i)}" y="${top + plotH - (pct != null ? 18 : 6)}" text-anchor="middle" font-size="10" font-weight="600" fill="#6E6E73">${esc(v)}<tspan font-size="8" font-weight="500">(표)</tspan></text>`;
       }
+      if (pct != null) svg += `<text x="${cx(i)}" y="${top + plotH - 6}" text-anchor="middle" font-size="9" font-weight="600" fill="${color}">${esc(pct)}<tspan font-size="8" font-weight="500">(백)</tspan></text>`;
       svg += `<text x="${cx(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#8E8E93">${esc(p.session)}</text>`;
     });
     const gp = pts.map((p, i) => (p.s && p.s.grade != null ? [cx(i), gy(p.s.grade), p.s.grade] : null)).filter(Boolean);
@@ -2083,6 +2209,9 @@ const NaesinParser = (() => {
         }).join('')}</tr>`;
       }).join('')
     }</tbody>`;
+    $('regElective').innerHTML = elective
+      ? `<span>📋 선택과목: ${esc(electiveSummary(elective))} <span class="muted">(${esc(elWhen())})</span></span><button class="btn small" data-el="open">선택과목 엑셀 다시 올리기</button><button class="btn small" data-el="clear">선택과목 지우기</button>`
+      : '<span class="muted">선택과목 엑셀(학년·반·번호·학기·과목)을 올리면 예상 등급 계산에서 학생이 신청한 과목을 자동으로 골라요.</span><button class="btn small" data-el="open">선택과목 엑셀 올리기</button>';
   }
 
   // ───────── 학교 교육과정 (예상 등급 계산용) ─────────
@@ -2722,7 +2851,21 @@ const NaesinParser = (() => {
   function resetPlanned() {
     design.planned = new Map();
     const stu = db.students[design.key];
-    for (const { t, ti } of futureTerms(designPlan(), stu.naesin)) t.groups.forEach((g, gi) => { if (!g.pick) g.courses.forEach((co, ci) => design.planned.set(plannedId(ti, gi, ci), '')); });
+    const fut = futureTerms(designPlan(), stu.naesin);
+    for (const { t, ti } of fut) t.groups.forEach((g, gi) => { if (!g.pick) g.courses.forEach((co, ci) => design.planned.set(plannedId(ti, gi, ci), '')); });
+    // 선택과목 파일에서 이 학생이 신청한 과목도 미리 고름
+    design.match = matchElectives(designPlan(), fut, stu, elective);
+    for (const id of design.match.ids) design.planned.set(id, '');
+  }
+  // 선택과목 안내 (자동으로 고른 과목 · 교육과정에서 찾지 못한 과목)
+  function electiveNote(stu) {
+    const m = design.match || { ids: [], found: [], missing: [], has: false };
+    let html;
+    if (!elective) html = '학생 선택과목 엑셀을 올리면 신청한 과목을 여기서 자동으로 골라 줘요. <button class="btn small" data-act="elOpen">선택과목 엑셀 올리기</button>';
+    else if (!m.has) html = `선택과목 파일에 ${stu.grade}학년 ${stu.cls}반 ${stu.no}번이 없어요.<span class="muted"> · ${esc(elWhen())}</span>`;
+    else html = `📋 선택과목 파일에서 신청한 과목 <b>${m.found.length}개</b>를 자동으로 골랐어요.<span class="muted"> · ${esc(elWhen())}</span>`;
+    if (m.missing.length) html += `<div class="warn-text" style="margin-top:6px">교육과정에서 찾지 못한 과목: ${esc(m.missing.join(', '))} — 교육과정에 과목을 넣거나, 선택과목 엑셀의 "과목별칭" 시트에 교육과정과 같은 이름을 적어 주세요.</div>`;
+    return `<div class="elective-note">${html}</div>`;
   }
   function openDesign() {
     const stu = db.students[ui.stu];
@@ -2781,8 +2924,9 @@ const NaesinParser = (() => {
       html += `<div class="d-card"><b>이수 예정 과목</b>${pick}<p class="muted" style="margin:6px 0 10px">${keys.length ? '예상 등급에 쓸 교육과정을 골라 주세요.' : `${mine}학년도 입학생 교육과정이 아직 없어요. 학교 교육과정(학기별 과목과 선택 묶음)을 만들면 예상 등급까지 계산할 수 있어요.`}</p><button class="btn small primary" data-act="toCur">교육과정 ${keys.length ? '보기' : '만들기'}</button></div>`;
     } else {
       const fut = futureTerms(c, ns);
-      html += `<div class="d-card"><b>이수 예정 과목</b>${pick}<p class="muted" style="margin:6px 0 0">${fut.length ? `성적이 있는 학기 다음인 ${fut.map(({ t }) => `${t.year}-${t.term}`).join(', ')}학기 과목이에요. 지정 과목은 미리 골라 두었어요. 선택 묶음에서 들을 과목을 고르고 예상 등급을 넣어 주세요.` : '남은 학기가 없어요. 교육과정의 모든 학기에 이미 성적이 있어요.'}</p></div>`;
-      if (fut.length) html += `<div class="fill-row">고른 예정 과목 모두 채우기 ${[...Array(scale).keys()].map((i) => `<button data-fill="${i + 1}" title="${i + 1}등급으로 채우기">${i + 1}</button>`).join('')}</div>`;
+      html += `<div class="d-card"><b>이수 예정 과목</b>${pick}${electiveNote(stu)}<p class="muted" style="margin:6px 0 0">${fut.length ? `성적이 있는 학기 다음인 ${fut.map(({ t }) => `${t.year}-${t.term}`).join(', ')}학기 과목이에요. 지정 과목은 미리 골라 두었어요. 선택 묶음에서 들을 과목을 고르고 예상 등급을 넣어 주세요.` : '남은 학기가 없어요. 교육과정의 모든 학기에 이미 성적이 있어요.'}</p></div>`;
+      const hasGrade = [...design.planned.values()].some((v) => String(v).trim() !== '');
+      if (fut.length) html += `<div class="fill-row">고른 예정 과목 모두 채우기 ${[...Array(scale).keys()].map((i) => `<button data-fill="${i + 1}" title="${i + 1}등급으로 채우기">${i + 1}</button>`).join('')}<button class="clear" data-clear${hasGrade ? '' : ' disabled'} title="넣어 둔 예상 등급을 모두 지워요 (고른 과목은 그대로)">모두 지우기</button></div>`;
       html += fut.map(({ t, ti }) => `<div class="d-card"><b>${t.year}학년 ${t.term}학기 (이수 예정)</b>${t.groups.map((g, gi) => {
         if (!g.courses.length) return '';
         const ids = g.courses.map((_, ci) => plannedId(ti, gi, ci));
@@ -2790,7 +2934,7 @@ const NaesinParser = (() => {
         const full = g.pick && picked >= g.pick;
         return `<div class="d-group"><p>${esc(g.name || (g.pick ? `선택 ${g.pick}개` : '지정 과목'))}${g.pick ? ` <span style="color:${full ? 'var(--blue)' : 'var(--label4)'}">(${g.courses.length}과목 중 ${picked}/${g.pick} 선택)</span>` : ''}</p><div class="chips">${g.courses.map((co, ci) => {
           const id = plannedId(ti, gi, ci); const on = design.planned.has(id); const dis = !on && full;
-          return `<div class="chip${on ? ' on' : ''}${dis ? ' dis' : ''}"><label><input type="checkbox" data-plan="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}><i style="width:6px;height:6px;border-radius:50%;background:${color(co.subject)};flex:none"></i>${esc(co.name || '(이름 없음)')} <span class="muted">${esc(co.credit)}학점${co.counted ? '' : ' · 미반영'}</span></label>${on && co.counted ? `<input class="g" type="number" min="1" max="${scale}" step="1" placeholder="등급" data-grade="${id}" value="${esc(design.planned.get(id))}" aria-label="${esc(co.name)} 예상 등급">` : ''}</div>`;
+          return `<div class="chip${on ? ' on' : ''}${dis ? ' dis' : ''}"><label><input type="checkbox" data-plan="${id}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}><i style="width:6px;height:6px;border-radius:50%;background:${color(co.subject)};flex:none"></i>${esc(co.name || '(이름 없음)')} <span class="muted">${esc(co.credit)}학점${co.counted ? '' : ' · 미반영'}</span>${design.match && design.match.ids.includes(id) ? '<span class="auto-tag" title="선택과목 파일에서 신청한 과목">신청</span>' : ''}</label>${on && co.counted ? `<input class="g" type="number" min="1" max="${scale}" step="1" placeholder="등급" data-grade="${id}" value="${esc(design.planned.get(id))}" aria-label="${esc(co.name)} 예상 등급">` : ''}</div>`;
         }).join('')}</div></div>`;
       }).join('')}</div>`).join('');
     }
@@ -2805,7 +2949,11 @@ const NaesinParser = (() => {
   }
   function onDesignInput(e) {
     const el = e.target;
-    if (el.dataset.grade) { design.planned.set(el.dataset.grade, el.value); renderDesignResult(); }
+    if (el.dataset.grade) {
+      design.planned.set(el.dataset.grade, el.value); renderDesignResult();
+      const clear = $('designBody').querySelector('[data-clear]');
+      if (clear) clear.disabled = ![...design.planned.values()].some((v) => String(v).trim() !== '');
+    }
   }
   function onDesignClick(e) {
     const fill = e.target.closest('[data-fill]');
@@ -2819,6 +2967,12 @@ const NaesinParser = (() => {
       renderDesign();
       return;
     }
+    if (e.target.closest('[data-clear]')) { // 넣어 둔 예상 등급만 모두 지움 (고른 과목은 그대로)
+      for (const id of design.planned.keys()) design.planned.set(id, '');
+      renderDesign();
+      return;
+    }
+    if (e.target.closest('[data-act="elOpen"]')) { $('electiveFile').click(); return; }
     if (e.target.closest('[data-act="toCur"]')) { closeModal('designModal'); openCurriculum(design.planKey || entryOfGrade(db.students[design.key].grade)); }
   }
 
@@ -3080,6 +3234,8 @@ const NaesinParser = (() => {
     }
     db = { students: {} };
     pendingOps = [];
+    elective = null;
+    try { await LocalStore.set('elective', null); } catch { /* 다음에 다시 지움 */ }
     try { localStorage.removeItem(UI_KEY); } catch { /* 이미 비어 있음 */ }
     for (const k of Object.keys(ui)) delete ui[k];
     $('resetConfirm').classList.add('hidden');
@@ -3150,7 +3306,7 @@ const NaesinParser = (() => {
     const btn = $('btnBackupSave'); btn.disabled = true; btn.textContent = '잠그는 중…';
     let text;
     try {
-      text = JSON.stringify(await encryptBackup({ students: db.students, cur }, pw));
+      text = JSON.stringify(await encryptBackup({ students: db.students, cur, elective }, pw));
     } catch (e) {
       backupLog('err', `백업 파일을 만들지 못했어요. (${e.message})`); return;
     } finally { btn.disabled = false; btn.textContent = '저장'; }
@@ -3218,6 +3374,7 @@ const NaesinParser = (() => {
       migrateCur();
       await LocalStore.set('students', db.students);
       await LocalStore.set('cur', cur);
+      if ('elective' in content) { elective = cleanElective(content.elective); await LocalStore.set('elective', elective); } // 예전 백업에는 없음 → 그대로
       for (const k of ['cls', 'stu', 'session', 'classSession', 'schoolGrade', 'schoolSession']) delete ui[k];
       $('bkPwOpen').value = '';
       renderBackup();
@@ -3237,6 +3394,527 @@ const NaesinParser = (() => {
   $('bkPw2').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveBackup(); });
   $('bkPwOpen').addEventListener('keydown', (e) => { if (e.key === 'Enter') applyBackup(); });
 
+  // ───────── 공통: 파일로 저장 (크롬·엣지는 저장 창, 아니면 내려받기) ─────────
+  const todayDash = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  //   → 저장한 이름, 저장 창에서 취소하면 null
+  async function saveTextFile(name, asciiName, text, description) {
+    if (window.showSaveFilePicker) {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description, accept: { 'application/json': ['.json'] } }] });
+        const w = await h.createWritable(); await w.write(text); await w.close();
+        return name;
+      } catch (e) { if (e && e.name === 'AbortError') return null; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.download = asciiName; // 내려받기는 한글 이름이 무시되는 브라우저가 있어 영문 이름
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return asciiName;
+  }
+
+  // ───────── 선택과목 (학생별 신청 과목 → 예상 등급 계산에서 자동으로 고름) ─────────
+  //   공유 캘린더는 구글 시트("선택과목DB" 탭)에 연결해 받아 오지만, 이 사이트는 인터넷 연결을 막아 두었으므로
+  //   같은 시트를 엑셀(.xlsx)로 내려받아 올림 (또는 선택과목이 들어 있는 성적 파일을 올림)
+  //   칸: 학년 · 반 · 번호 · 학기 · (순서) · 과목  + "과목별칭" 시트(있으면): A열 원본표기 → B열 표준과목명
+  //   { fetchedAt, title, source: 'file'|'pack', rows: { "학년-반-번호": [[학기, 순서, 과목]] }, aliases: { normName(원본): 표준 } }
+  //   이름·학번은 읽지 않음. 이 브라우저(IndexedDB)에만 저장, "성적 데이터 삭제" 때 함께 지움
+  let elective = null;
+  // 모양이 이상한 값은 버림 (저장된 값·성적 파일·백업을 읽을 때) — 공유 캘린더 성적 파일과 같은 모양
+  function cleanElective(raw) {
+    if (!raw || typeof raw !== 'object' || !raw.rows || typeof raw.rows !== 'object') return null;
+    const rows = {};
+    for (const [k, list] of Object.entries(raw.rows)) {
+      if (!/^\d+-\d+-\d+$/.test(k) || !Array.isArray(list)) continue;
+      const clean = list.filter((x) => Array.isArray(x) && Number(x[0]) > 0 && x[2]).map((x) => [Number(x[0]), Number(x[1]) || 0, String(x[2]).slice(0, 60)]);
+      if (clean.length) rows[k] = clean;
+    }
+    const aliases = {};
+    if (raw.aliases && typeof raw.aliases === 'object') for (const [a, b] of Object.entries(raw.aliases)) if (a && b) aliases[String(a)] = String(b);
+    return Object.keys(rows).length ? { fetchedAt: Number(raw.fetchedAt) || 0, title: String(raw.title || ''), source: raw.source === 'pack' ? 'pack' : 'file', rows, aliases } : null;
+  }
+  // 과목 이름 비교용: 띄어쓰기·가운뎃점 무시, 로마 숫자(Ⅰ Ⅱ)와 영문(I II) 같게
+  const normName = (name) => String(name || '').replace(/Ⅰ/g, 'I').replace(/Ⅱ/g, 'II').replace(/Ⅲ/g, 'III').replace(/[\s·・‧ㆍ.\-_/()]/g, '').toUpperCase();
+  // 학생이 신청한 과목을 교육과정의 예정 학기 과목과 맞춰 봄 → { ids: ["ti|gi|ci"], found, missing, has }
+  //   선택과목의 "학년"은 신청할 때 학년 → 그 다음 학년의 학기에서 먼저 찾고, 없으면 같은 학년의 학기에서 찾음
+  function matchElectives(plan, fut, stu, data) {
+    const out = { ids: [], found: [], missing: [], has: false };
+    if (!plan || !data || !data.rows) return out;
+    const list = data.rows[`${stu.grade}-${stu.cls}-${stu.no}`];
+    if (!list || !list.length) return out;
+    out.has = true;
+    const alias = data.aliases || {};
+    for (const [term, , course] of list) {
+      const target = normName(alias[normName(course)] || course);
+      const cands = fut.filter(({ t }) => t.term === term);
+      const ordered = [...cands.filter(({ t }) => t.year === stu.grade + 1), ...cands.filter(({ t }) => t.year === stu.grade), ...cands.filter(({ t }) => t.year !== stu.grade + 1 && t.year !== stu.grade)];
+      let hit = null;
+      for (const { t, ti } of ordered) {
+        t.groups.forEach((g, gi) => g.courses.forEach((co, ci) => { if (!hit && normName(co.name) === target) hit = `${ti}|${gi}|${ci}`; }));
+        if (hit) break;
+      }
+      if (hit) { if (!out.ids.includes(hit)) out.ids.push(hit); out.found.push(course); } else out.missing.push(course);
+    }
+    return out;
+  }
+  // "2학년 1반, 2학년 3반 · 학생 49명"
+  function electiveSummary(data) {
+    if (!data || !data.rows) return '';
+    const keys = Object.keys(data.rows);
+    const classes = [...new Set(keys.map((k) => k.split('-').slice(0, 2).join('-')))].sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }));
+    const names = classes.map((c) => `${c.replace('-', '학년 ')}반`);
+    return `${names.length > 6 ? `${names.slice(0, 6).join(', ')} 외 ${names.length - 6}개 반` : names.join(', ')} · 학생 ${keys.length}명`;
+  }
+  const fmtTime = (ms) => { const d = new Date(ms); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  const elWhen = () => (elective ? `${elective.source === 'pack' ? '성적 파일에서 받음' : elective.title || '선택과목 엑셀'} · ${fmtTime(elective.fetchedAt)} 기준` : '');
+  // 성적 파일에 넣을 몫: 고른 학년 학생만
+  function electiveForGrades(data, grades) {
+    if (!data || !data.rows) return null;
+    const rows = Object.fromEntries(Object.entries(data.rows).filter(([k]) => grades.includes(Number(k.split('-')[0]))));
+    return Object.keys(rows).length ? { fetchedAt: data.fetchedAt, title: data.title, rows, aliases: data.aliases || {} } : null;
+  }
+  // 새로 받은 선택과목을 합침 — 새 파일에 있는 학생은 새 내용으로 바꾸고, 없는 학생은 그대로
+  async function saveElective(incoming) {
+    const got = cleanElective(incoming);
+    if (!got) return;
+    elective = {
+      fetchedAt: got.fetchedAt || Date.now(), title: got.title || (elective && elective.title) || '', source: incoming.source === 'pack' ? 'pack' : 'file',
+      rows: { ...((elective && elective.rows) || {}), ...got.rows },
+      aliases: { ...((elective && elective.aliases) || {}), ...got.aliases },
+    };
+    await LocalStore.set('elective', elective);
+  }
+  // 엑셀 → 선택과목 (못 찾으면 null). "선택과목DB" 시트를 먼저 보고, 없으면 칸이 맞는 첫 시트
+  function parseElectiveBook(X, wb, fileName) {
+    const norm = (h) => String(h ?? '').replace(/\s+/g, '');
+    const int = (v) => { const n = parseInt(String(v ?? '').replace(/[^0-9]/g, ''), 10); return n > 0 ? n : 0; };
+    const names = [...wb.SheetNames].sort((a, b) => (norm(b) === '선택과목DB') - (norm(a) === '선택과목DB'));
+    let rows = null; let count = 0;
+    for (const name of names) {
+      if (norm(name) === '과목별칭') continue;
+      const data = X.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: null, raw: false });
+      for (let h = 0; h < Math.min(10, data.length) && !rows; h += 1) {
+        const head = (data[h] || []).map(norm);
+        const col = (re) => head.findIndex((x) => re.test(x));
+        const c = { grade: col(/^학년$/), cls: col(/^반$/), no: col(/^번호$/), term: col(/^학기$/), order: col(/^순서$/), course: col(/^과목/) };
+        if ([c.grade, c.cls, c.no, c.term, c.course].some((i) => i < 0)) continue;
+        const out = {}; let n = 0;
+        for (const v of data.slice(h + 1)) {
+          if (!v) continue;
+          const course = String(v[c.course] ?? '').trim();
+          const grade = int(v[c.grade]); const cls = int(v[c.cls]); const no = int(v[c.no]); const term = int(v[c.term]);
+          if (!course || !grade || !cls || !no || !term) continue;
+          const k = `${grade}-${cls}-${no}`;
+          (out[k] || (out[k] = [])).push([term, c.order >= 0 ? int(v[c.order]) : 0, course.slice(0, 60)]);
+          n += 1;
+        }
+        if (n) { rows = out; count = n; }
+      }
+      if (rows) break;
+    }
+    if (!rows) return null;
+    const aliases = {};
+    const an = wb.SheetNames.find((x) => norm(x) === '과목별칭');
+    if (an) {
+      for (const v of X.utils.sheet_to_json(wb.Sheets[an], { header: 1, defval: null, raw: false }).slice(1)) {
+        const a = String((v || [])[0] ?? '').trim(); const b = String((v || [])[1] ?? '').trim();
+        if (a && b) aliases[normName(a)] = b;
+      }
+    }
+    return { fetchedAt: Date.now(), title: String(fileName || '').replace(/\.[^.]+$/, ''), source: 'file', rows, aliases, count };
+  }
+  // [선택과목 엑셀 올리기] 버튼 (등록된 성적 · 예상 등급 계산)
+  async function readElectiveFile(f) {
+    try {
+      const X = await loadXlsx();
+      const wb = X.read(new Uint8Array(await f.arrayBuffer()), { type: 'array' });
+      const got = parseElectiveBook(X, wb, f.name);
+      if (!got) { toast(`${f.name}: 선택과목을 찾지 못했어요. 첫 줄에 학년 · 반 · 번호 · 학기 · 과목 칸이 있는 엑셀인지 확인해 주세요.`, 'err'); return; }
+      await saveElective(got);
+      toast(`${f.name}: 선택과목 ${electiveSummary(got)} (신청 ${got.count}건)을 불러왔어요.`);
+    } catch (e) {
+      toast(`${f.name}: 읽지 못했어요. (${e.message})`, 'err');
+      return;
+    }
+    if (design && !$('designModal').classList.contains('closed')) { resetPlanned(); renderDesign(); }
+    render();
+  }
+  $('electiveFile').addEventListener('change', (e) => { if (e.target.files[0]) readElectiveFile(e.target.files[0]); e.target.value = ''; });
+  $('regElective').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-el]');
+    if (!b) return;
+    if (b.dataset.el === 'open') { $('electiveFile').click(); return; }
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 지워요'; return; }
+    elective = null;
+    try { await LocalStore.set('elective', null); toast('선택과목을 지웠어요.'); } catch (err) { toast(`지우지 못했어요. (${err.message})`, 'err'); }
+    render();
+  });
+
+  // ───────── 성적 파일 (공유 캘린더 성적분석의 "성적 파일"과 같은 형식) ─────────
+  //   고른 학년의 성적(+ 학교 교육과정 · 선택과목)을 파일 하나로 → 다른 선생님은 [성적 추가]에 올리면 합쳐짐
+  //   · 비밀번호를 정하면 성적 부분을 암호화 (PBKDF2-SHA256 + AES-256-GCM)
+  //   · 올리면: 파일에 있는 반의 내신 / 반·회차의 모의고사만 파일 내용으로 바뀌고, 그 밖의 성적은 그대로
+  //   ([백업]은 이 브라우저 전체를 통째로 바꿈)
+  const PACK_TYPE = 'grade-analyzer-pack';
+  const PACK_ITER = 310000;
+  function describeStudents(map) {
+    const list = Object.values(map);
+    const grades = new Set(list.map((s) => s.grade));
+    const classes = new Set(list.map((s) => classKey(s.grade, s.cls)));
+    const nsClasses = new Set(list.filter((s) => s.naesin).map((s) => classKey(s.grade, s.cls)));
+    const sess = new Set(list.flatMap((s) => sessionsOf(s)));
+    return [
+      `${grades.size > 1 ? `${grades.size}개 학년 ` : ''}${classes.size}개 반 ${list.length}명`,
+      nsClasses.size && `내신 ${nsClasses.size}개 반`,
+      sess.size && `모의고사 ${sess.size}회차`,
+    ].filter(Boolean).join(' · ');
+  }
+  // 파일 내용 다듬기 (모양이 이상한 값은 버림)
+  function cleanStudents(raw) {
+    const int = (v) => (Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : null);
+    const num = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+    const str = (v) => (v == null ? '' : String(v));
+    const strOrNull = (v) => (v == null || v === '' ? null : String(v));
+    const out = {};
+    for (const s of Object.values(raw && typeof raw === 'object' ? raw : {})) {
+      if (!s || typeof s !== 'object') continue;
+      const grade = int(s.grade); const cls = int(s.cls); const no = int(s.no);
+      if (!grade || !cls || !no) continue;
+      const stu = { grade, cls, no, name: str(s.name), sessions: {} };
+      for (const [k, v] of Object.entries(s.sessions && typeof s.sessions === 'object' ? s.sessions : {})) {
+        if (!/^\d{4}-\d{2}$/.test(k) || !v || !Array.isArray(v.subjects)) continue;
+        stu.sessions[k] = {
+          label: str(v.label) || k, exam: str(v.exam), date: str(v.date),
+          subjects: v.subjects.filter((x) => x && x.label).map((x) => ({
+            label: str(x.label), category: str(x.category) || '기타', std: num(x.std), pct: num(x.pct), grade: num(x.grade),
+            schRank: x.schRank && num(x.schRank.rank) != null ? { rank: num(x.schRank.rank), of: num(x.schRank.of) } : null,
+          })),
+        };
+      }
+      if (s.naesin && Array.isArray(s.naesin.entries)) {
+        stu.naesin = {
+          scale: Number(s.naesin.scale) === 9 ? 9 : 5,
+          entries: s.naesin.entries.filter((e) => e && e.course && int(e.year) && int(e.term)).map((e) => ({
+            year: int(e.year), term: int(e.term), section: str(e.section) || '일반', group: str(e.group),
+            category: str(e.category) || '기타', course: str(e.course),
+            credit: num(e.credit), raw: num(e.raw), avg: num(e.avg), ach: strOrNull(e.ach),
+            dist: e.dist && typeof e.dist === 'object' ? Object.fromEntries(Object.entries(e.dist).filter(([kk, vv]) => /^[A-EP]$/.test(kk) && num(vv) != null).map(([kk, vv]) => [kk, num(vv)])) : null,
+            grade: num(e.grade), takers: num(e.takers),
+          })),
+        };
+      }
+      if (!stu.naesin && !Object.keys(stu.sessions).length) continue;
+      out[studentKey(grade, cls, no)] = stu;
+    }
+    return out;
+  }
+  // 교육과정: 입학년도별 (예전 파일의 학생 학년별 교육과정은 입학년도로 바꿈)
+  function plansFromFile(src) {
+    const out = {};
+    for (const [k, v] of Object.entries(src && typeof src === 'object' ? src : {})) {
+      const n = Number(k);
+      const entry = n >= 1 && n <= 9 ? entryOfGrade(n) : n;
+      if (!(entry > 2000)) continue;
+      const p = cleanPlan(v, entry);
+      if (p && p.terms.length && !(n <= 9 && out[entry])) out[entry] = p;
+    }
+    return out;
+  }
+  // 파일에 있는 반의 내신, 반·회차의 모의고사를 통째로 바꿈
+  function mergePack(incoming) {
+    const nsClasses = new Set(); const mockGroups = new Set();
+    for (const s of Object.values(incoming)) {
+      const ck = classKey(s.grade, s.cls);
+      if (s.naesin) nsClasses.add(ck);
+      for (const sk of sessionsOf(s)) mockGroups.add(`${ck}|${sk}`);
+    }
+    for (const [k, s] of Object.entries(db.students)) {
+      const ck = classKey(s.grade, s.cls);
+      if (nsClasses.has(ck)) delete s.naesin;
+      for (const sk of sessionsOf(s)) if (mockGroups.has(`${ck}|${sk}`)) delete s.sessions[sk];
+      if (!s.naesin && !sessionsOf(s).length) delete db.students[k];
+    }
+    for (const [k, s] of Object.entries(incoming)) {
+      const stu = db.students[k] || (db.students[k] = { grade: s.grade, cls: s.cls, no: s.no, name: '', sessions: {} });
+      if (!stu.sessions) stu.sessions = {};
+      if (s.name) stu.name = s.name;
+      if (s.naesin) stu.naesin = s.naesin;
+      Object.assign(stu.sessions, s.sessions);
+    }
+  }
+  async function buildPack(grades, includeCur, password, electives) {
+    const studs = Object.fromEntries(Object.entries(db.students).filter(([, s]) => grades.includes(s.grade)));
+    const curriculum = includeCur ? Object.fromEntries(planKeys().map((k) => [k, cur[k]])) : {};
+    const head = { type: PACK_TYPE, version: 1, savedAt: new Date().toISOString(), summary: describeStudents(studs) };
+    const inner = { students: studs, curriculum, ...(electives ? { electives } : {}) };
+    if (!password) return JSON.stringify({ ...head, encrypted: false, ...inner });
+    needCrypto();
+    const salt = crypto.getRandomValues(new Uint8Array(16)); const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await keyFrom(password, salt, PACK_ITER);
+    const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(inner)));
+    return JSON.stringify({ ...head, encrypted: true, kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: PACK_ITER, salt: b64e(salt) }, iv: b64e(iv), data: b64e(data) });
+  }
+  async function openPack(pack, password) {
+    if (!pack.encrypted) return pack;
+    needCrypto();
+    try {
+      const key = await keyFrom(password, b64d(pack.kdf.salt), Number(pack.kdf.iterations) || PACK_ITER);
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(pack.iv) }, key, b64d(pack.data))));
+    } catch {
+      throw new Error('비밀번호가 맞지 않아요.');
+    }
+  }
+  // 열린 성적 파일을 합침 → 바뀌었으면 true
+  async function applyPack(name, body) {
+    const incoming = cleanStudents(body.students);
+    if (!Object.keys(incoming).length) { addLog(`${name}: 성적 파일 안에 학생 성적이 없어요.`, 'err'); return false; }
+    mergePack(incoming);
+    const plans = plansFromFile(body.curriculum);
+    const curKeys = Object.keys(plans).sort();
+    if (curKeys.length) { Object.assign(cur, plans); saveCur(); }
+    const el = cleanElective(body.electives);
+    if (el) await saveElective({ ...el, source: 'pack' });
+    pendingOps.push({ type: 'pack' });
+    addLog(`${name}: 성적 파일에서 ${describeStudents(incoming)} 등록${curKeys.length ? ` · 학교 교육과정(${curKeys.join('·')}학년도 입학생)` : ''}${el ? ` · 선택과목(${electiveSummary(el)})` : ''}${curKeys.length || el ? '도 불러왔어요' : ''}`, 'ok');
+    return true;
+  }
+  // 올리기 칸에서 받은 성적 파일 (비밀번호로 잠긴 파일은 비밀번호를 받은 뒤에 합침)
+  let pendingPack = null; // { name, pack }
+  async function readPack(name, data) {
+    if (data.encrypted) {
+      if (!data.data || !data.kdf || !data.iv) { addLog(`${name}: 성적 파일이 손상됐어요.`, 'err'); return false; }
+      pendingPack = { name, pack: data };
+      renderPackPw();
+      $('packPw').focus();
+      return false;
+    }
+    return applyPack(name, data);
+  }
+  function renderPackPw() {
+    $('packPwBox').classList.toggle('hidden', !pendingPack);
+    $('packPwErr').classList.add('hidden');
+    $('packPw').value = '';
+    if (pendingPack) $('packPwText').textContent = `${pendingPack.name}: 비밀번호로 잠긴 성적 파일이에요. 파일을 만든 선생님께 받은 비밀번호를 넣어 주세요.${pendingPack.pack.summary ? ` (${pendingPack.pack.summary})` : ''}`;
+  }
+  async function submitPackPw() {
+    const p = pendingPack;
+    if (!p) return;
+    const pw = $('packPw').value;
+    if (!pw) { $('packPw').focus(); return; }
+    const btn = $('packPwOk'); btn.disabled = true; btn.textContent = '여는 중…';
+    let body;
+    try { body = await openPack(p.pack, pw); } catch (e) {
+      $('packPwErr').textContent = `${e.message} 다시 넣어 주세요.`; $('packPwErr').classList.remove('hidden'); $('packPw').select();
+      return;
+    } finally { btn.disabled = false; btn.textContent = '열기'; }
+    pendingPack = null; renderPackPw();
+    if (await applyPack(p.name, body)) { await persist(); render(); }
+  }
+  $('packPwOk').addEventListener('click', submitPackPw);
+  $('packPw').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitPackPw(); });
+  $('packPwNo').addEventListener('click', () => { pendingPack = null; renderPackPw(); });
+
+  // 성적 파일 만들기 창
+  let packSel = null; // { grades, cur, el }
+  const packGrades = () => [...new Set(students().map((s) => s.grade))].sort((a, b) => a - b);
+  const packChosen = () => packGrades().filter((g) => packSel.grades.includes(g));
+  function openPackModal() {
+    packSel = { grades: packGrades(), cur: true, el: true };
+    $('packLog').innerHTML = ''; $('packPw1').value = ''; $('packPw2').value = '';
+    renderPackModal();
+    openModal('packModal');
+  }
+  function renderPackModal() {
+    const all = packGrades(); const sel = packChosen();
+    const chosen = Object.fromEntries(Object.entries(db.students).filter(([, s]) => sel.includes(s.grade)));
+    const curKeys = planKeys();
+    const elPart = electiveForGrades(elective, sel);
+    let html = '';
+    if (all.length > 1) html += `<div class="d-card"><b>넣을 학년</b><div class="chips">${all.map((g) => `<label class="chip${sel.includes(g) ? ' on' : ''}"><input type="checkbox" data-pg="${g}"${sel.includes(g) ? ' checked' : ''}> ${g}학년</label>`).join('')}</div></div>`;
+    html += `<div class="d-card"><b>들어가는 내용</b><p style="margin:0;font-size:13px">${sel.length ? esc(describeStudents(chosen)) : '학년을 골라 주세요.'}</p>`;
+    if (curKeys.length) html += `<label class="pk-opt"><input type="checkbox" data-pk="cur"${packSel.cur ? ' checked' : ''}><span>학교 교육과정도 함께 넣기 (${esc(curKeys.join('·'))}학년도 입학생) — 예상 등급 계산에 써요</span></label>`;
+    if (elPart) html += `<label class="pk-opt"><input type="checkbox" data-pk="el"${packSel.el ? ' checked' : ''}><span>학생 선택과목도 함께 넣기 (${esc(electiveSummary(elPart))}) — 받은 선생님의 예상 등급 계산에서 신청한 과목이 자동으로 골라져요</span></label>`;
+    else html += '<p class="muted" style="margin:8px 0 0">학생 선택과목은 들어가지 않아요. (넣으려면 [등록된 성적]에서 선택과목 엑셀을 먼저 올려 주세요)</p>';
+    html += '</div>';
+    $('packOpts').innerHTML = html;
+    renderPackPwNote();
+  }
+  function renderPackPwNote() {
+    const a = $('packPw1').value; const b = $('packPw2').value;
+    const note = $('packPwNote');
+    if (b && a !== b) { note.className = 'err-text'; note.textContent = '두 비밀번호가 달라요.'; } else if (!a) { note.className = 'warn-text'; note.textContent = '비밀번호 없이 저장하면 파일을 받은 누구나 성적을 볼 수 있어요.'; } else { note.className = 'muted'; note.textContent = '파일과 비밀번호는 따로 전해 주세요 (예: 파일은 메신저, 비밀번호는 말로). 비밀번호를 잊으면 열 수 없어요.'; }
+    $('packSave').disabled = !packChosen().length || a !== b;
+  }
+  const packLog = (kind, text) => { $('packLog').innerHTML = `<div class="${kind}">${esc(text)}</div>`; };
+  async function savePack() {
+    const sel = packChosen(); const pw = $('packPw1').value;
+    if (!sel.length || pw !== $('packPw2').value) return;
+    const btn = $('packSave'); btn.disabled = true; btn.textContent = '만드는 중…';
+    let text;
+    try {
+      text = await buildPack(sel, packSel.cur && planKeys().length > 0, pw, packSel.el ? electiveForGrades(elective, sel) : null);
+    } catch (e) {
+      packLog('err', `성적 파일을 만들지 못했어요. (${e.message})`); return;
+    } finally { btn.textContent = '성적 파일 저장'; renderPackPwNote(); }
+    const day = todayDash();
+    const saved = await saveTextFile(`성적분석_${sel.join('·')}학년_${day}.json`, `grades-${sel.join('-')}-${day}.json`, text, '성적 파일');
+    if (!saved) return;
+    $('packPw1').value = ''; $('packPw2').value = ''; renderPackPwNote();
+    packLog('ok', pw
+      ? `성적 파일을 저장했어요. (${saved}) 선생님들께 파일과 비밀번호를 따로 전해 주세요. 받은 선생님은 [성적 추가]에 이 파일 하나만 올리면 돼요.`
+      : `성적 파일을 저장했어요. (${saved}) 받은 선생님은 [성적 추가]에 이 파일 하나만 올리면 돼요.`);
+  }
+  $('btnPack').addEventListener('click', openPackModal);
+  $('packOpts').addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.dataset.pg) { const g = Number(el.dataset.pg); packSel.grades = el.checked ? [...packSel.grades, g] : packSel.grades.filter((x) => x !== g); renderPackModal(); }
+    if (el.dataset.pk) { packSel[el.dataset.pk] = el.checked; }
+  });
+  $('packPw1').addEventListener('input', renderPackPwNote);
+  $('packPw2').addEventListener('input', renderPackPwNote);
+  $('packSave').addEventListener('click', savePack);
+
+  // ───────── 여러 명 PDF (반 전체 또는 고른 학생들을 PDF 하나로) ─────────
+  //   학생마다 학생별 화면을 그려서 복사해 두고(#printBatch), 학생마다 A4에 맞게 줄인 뒤 인쇄 창을 한 번만 띄움
+  //   (공유 캘린더 데스크톱 앱의 "학생마다 따로 저장"은 브라우저에서 학생마다 인쇄 창이 떠서 넣지 않음)
+  let batch = null; // { scope: 'class'|'pick', ck, picked: Set, q }
+  const stuKeyOf = (s) => studentKey(s.grade, s.cls, s.no);
+  function openBatch() {
+    batch = { scope: 'class', ck: ui.cls, picked: new Set(), q: '' };
+    renderBatch();
+    openModal('batchModal');
+  }
+  function batchSelected() {
+    if (batch.scope === 'class') return studentsOfClass(batch.ck).map(stuKeyOf);
+    return classOptions().flatMap(([ck]) => studentsOfClass(ck).map(stuKeyOf)).filter((k) => batch.picked.has(k));
+  }
+  const batchClassLabel = (ck) => { const s = studentsOfClass(ck)[0]; return s ? classLabel(s.grade, s.cls) : ck; };
+  function batchTitle(keys) {
+    if (batch.scope === 'class') return `${batchClassLabel(batch.ck)}_전체_성적분석`;
+    const cs = new Set(keys.map((k) => k.split('-').slice(0, 2).join('-')));
+    return cs.size === 1 ? `${batchClassLabel([...cs][0])}_${keys.length}명_성적분석` : `선택학생_${keys.length}명_성적분석`;
+  }
+  function renderBatch() {
+    for (const b of $('batchScope').querySelectorAll('button')) b.classList.toggle('on', b.dataset.scope === batch.scope);
+    if (batch.scope === 'class') {
+      $('batchBody').innerHTML = `<div class="d-card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><select data-batch-class aria-label="반">${classOptions().map(([k, v]) => `<option value="${k}"${k === batch.ck ? ' selected' : ''}>${esc(classLabel(v.grade, v.cls))}</option>`).join('')}</select><span class="muted">${studentsOfClass(batch.ck).length}명 전체</span></div>`;
+    } else {
+      $('batchBody').innerHTML = `<input type="search" class="wide" data-batch-q placeholder="이름으로 찾기" aria-label="이름으로 찾기" value="${esc(batch.q)}" style="margin-bottom:10px"><div id="batchList"></div>`;
+      renderBatchList();
+    }
+    renderBatchGo();
+  }
+  function renderBatchList() {
+    const q = batch.q.replace(/\s+/g, '');
+    const html = classOptions().map(([ck]) => {
+      const all = studentsOfClass(ck);
+      const list = q ? all.filter((s) => (s.name || '').includes(q)) : all;
+      if (!list.length) return '';
+      const allOn = all.every((s) => batch.picked.has(stuKeyOf(s)));
+      return `<div class="d-card"><div class="batch-head"><b>${esc(batchClassLabel(ck))} <span class="muted">${all.length}명</span></b>${q ? '' : `<button class="btn small" data-batch-all="${ck}">${allOn ? '모두 해제' : '반 전체 선택'}</button>`}</div>
+        <div class="batch-list">${list.map((s) => { const k = stuKeyOf(s); const on = batch.picked.has(k); return `<button data-batch-k="${k}" class="${on ? 'on' : ''}" aria-pressed="${on}">${s.no}번 ${esc(s.name || '')}</button>`; }).join('')}</div></div>`;
+    }).join('');
+    $('batchList').innerHTML = html || '<p class="muted">찾는 이름이 없어요.</p>';
+  }
+  function renderBatchGo() {
+    const n = batchSelected().length;
+    $('batchGo').disabled = !n;
+    $('batchGo').textContent = n ? `${n}명 PDF 저장 (인쇄 창)` : '학생을 골라 주세요';
+  }
+  $('batchScope').addEventListener('click', (e) => { const b = e.target.closest('button[data-scope]'); if (b) { batch.scope = b.dataset.scope; renderBatch(); } });
+  $('batchBody').addEventListener('change', (e) => { if (e.target.hasAttribute('data-batch-class')) { batch.ck = e.target.value; renderBatch(); } });
+  $('batchBody').addEventListener('input', (e) => { if (e.target.hasAttribute('data-batch-q')) { batch.q = e.target.value; renderBatchList(); } });
+  $('batchBody').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-batch-k]');
+    if (k) {
+      const key = k.dataset.batchK;
+      if (batch.picked.has(key)) batch.picked.delete(key); else batch.picked.add(key);
+      const on = batch.picked.has(key);
+      k.classList.toggle('on', on); k.setAttribute('aria-pressed', String(on));
+      renderBatchList(); renderBatchGo();
+      return;
+    }
+    const a = e.target.closest('[data-batch-all]');
+    if (a) {
+      const all = studentsOfClass(a.dataset.batchAll).map(stuKeyOf);
+      const allOn = all.every((x) => batch.picked.has(x));
+      for (const x of all) { if (allOn) batch.picked.delete(x); else batch.picked.add(x); }
+      renderBatchList(); renderBatchGo();
+    }
+  });
+  $('batchGo').addEventListener('click', () => { const keys = batchSelected(); if (keys.length) printBatch(keys, batchTitle(keys)); });
+  $('btnBatch').addEventListener('click', openBatch);
+
+  async function printBatch(keys, title) {
+    closeModal('batchModal');
+    const body = document.body; const box = $('printBatch'); const view = $('studentView');
+    const prevStu = ui.stu; const prevTitle = document.title;
+    const wasHidden = view.classList.contains('hidden');
+    toast(`${keys.length}명 PDF를 준비하는 중…`);
+    await new Promise((r) => setTimeout(r, 30));
+    body.classList.add('printing');
+    view.classList.remove('hidden');
+    box.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    let i = 0;
+    for (const k of keys) {
+      if (!db.students[k]) continue;
+      ui.stu = k;
+      renderStudent();
+      const c = view.cloneNode(true);
+      c.removeAttribute('id'); c.classList.remove('hidden'); c.classList.add('stu-print');
+      for (const el of c.querySelectorAll('[id]')) { el.dataset.pid = el.id; el.removeAttribute('id'); }
+      frag.appendChild(c);
+      i += 1;
+      if (i % 20 === 0) await new Promise((r) => setTimeout(r)); // 학생이 많아도 화면이 멈추지 않게
+    }
+    box.appendChild(frag);
+    body.classList.add('batch');
+    // 학생마다 한 쪽에(너무 작아지면 1쪽 내신 / 2쪽 모의고사) — 학생별 인쇄와 같은 규칙
+    const outerH = (el) => {
+      if (!el || el.classList.contains('hidden')) return 0;
+      const cs = getComputedStyle(el);
+      return el.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+    };
+    const fit = (w, h) => Math.min(1, A4_AREA.w / w, A4_AREA.h / h) * 0.97;
+    const zoom = (el, z) => { el.style.zoom = String(z); };
+    const width = box.getBoundingClientRect().width;
+    for (const c of [...box.children]) {
+      const shown = (pid) => { const el = c.querySelector(`[data-pid="${pid}"]`); return el && !el.classList.contains('hidden') ? el : null; };
+      const who = c.querySelector('.who-row'); const ns = shown('nsView'); const mk = shown('mockView');
+      const whoH = outerH(who); const nsH = outerH(ns); const mkH = outerH(mk);
+      const one = fit(width, whoH + nsH + mkH);
+      if (!ns || !mk || one >= ONE_PAGE_MIN) {
+        zoom(c, one);
+      } else {
+        const z1 = fit(width, whoH + nsH);
+        zoom(who, z1); zoom(ns, z1);
+        const head = who.cloneNode(true); head.style.zoom = '';
+        mk.prepend(head);
+        zoom(mk, fit(width, whoH + mkH));
+        mk.style.breakBefore = 'page';
+      }
+    }
+    const restoreInk = darkenGrayText(box);
+    document.title = title;
+    let done = false;
+    const restore = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener('afterprint', restore);
+      restoreInk();
+      box.innerHTML = '';
+      body.classList.remove('printing', 'batch');
+      if (wasHidden) view.classList.add('hidden');
+      ui.stu = prevStu;
+      document.title = prevTitle;
+      render();
+    };
+    window.addEventListener('afterprint', restore);
+    window.print();
+    setTimeout(() => { if (body.classList.contains('batch')) restore(); }, 1000); // afterprint가 안 오는 브라우저 대비
+  }
+
   // ───────── 시작: 이 브라우저에서 불러오기 ─────────
   window.addEventListener('beforeunload', (e) => {
     if (curTimer || pendingOps.length) { flushCur(); e.preventDefault(); e.returnValue = ''; }
@@ -3252,6 +3930,7 @@ const NaesinParser = (() => {
       db = data.db || { students: {} };
       cur = data.cur || {};
       migrateCur();
+      try { elective = cleanElective(await LocalStore.get('elective')); } catch { elective = null; }
       $('boot').classList.add('hidden');
       $('uploadWrap').classList.remove('hidden');
       render();
