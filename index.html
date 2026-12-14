@@ -29,6 +29,7 @@
   .topbar .ver { white-space: nowrap; }
   @media (min-width: 900px) { .topbar { flex-wrap: nowrap; } } /* 넓은 화면: 단추는 한 줄, 설명 글이 줄바꿈 */
   .spacer { flex: 1; }
+  .madeby { text-align: right; margin-top: 28px; color: var(--label3); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
   .btn { border: 0; border-radius: 10px; padding: 8px 14px; background: var(--fill); color: var(--label); font-weight: 600; cursor: pointer; }
   .btn:hover { background: rgba(118,118,128,0.2); }
   .btn.primary { background: var(--blue); color: #fff; }
@@ -419,7 +420,7 @@
   }
 </style>
 
-<script>window.APP = { version: '2026.12.14-pc12' };</script>
+<script>window.APP = { version: '2026.12.14-pc13' };</script>
 </head>
 <body>
 <div class="wrap">
@@ -586,6 +587,7 @@
   </div>
   <!-- 여러 명 PDF: 인쇄하는 동안만 학생별 화면을 학생마다 복사해 둠 -->
   <div id="printBatch"></div>
+  <footer class="madeby no-print">MADE BY KJS919</footer>
 </div>
 
 <!-- 학교 교육과정 입력 -->
